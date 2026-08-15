@@ -1,1 +1,1578 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hà Hồng Hà | Marketing Portfolio</title>
+
+    <meta name="description" content="Hà Hồng Hà — Content Marketing & Digital Marketing Portfolio">
+
+    <style>
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f7f5;
+            color: #171717;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        /* =========================
+           GLOBAL
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        section {
+            padding: 110px 0;
+        }
+
+        .section-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            line-height: 1.1;
+            font-weight: 600;
+            margin-bottom: 50px;
+        }
+
+        .muted {
+            color: #666;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(247,247,245,0.92);
+            backdrop-filter: blur(10px);
+
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .nav-inner {
+            width: 90%;
+            max-width: 1180px;
+            margin: auto;
+
+            height: 72px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+        }
+
+        .nav-links a {
+            color: #555;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #000;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding-top: 120px;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+        }
+
+        .hero-small {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #777;
+
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(60px, 9vw, 125px);
+            line-height: 0.95;
+            letter-spacing: -5px;
+            font-weight: 600;
+
+            margin-bottom: 35px;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            font-size: 22px;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .button {
+            display: inline-block;
+
+            padding: 15px 26px;
+
+            background: #171717;
+            color: white;
+
+            border-radius: 100px;
+
+            font-size: 14px;
+
+            transition: 0.25s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            opacity: 0.85;
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+        }
+
+        .about-text {
+            font-size: 22px;
+            color: #444;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .info-box {
+            border-top: 1px solid #ccc;
+            padding-top: 18px;
+        }
+
+        .info-box h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           EXPERTISE
+        ========================= */
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+
+            background: #ddd;
+            border: 1px solid #ddd;
+        }
+
+        .expertise-card {
+            background: #f7f7f5;
+            padding: 40px;
+            min-height: 220px;
+        }
+
+        .expertise-number {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .expertise-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .expertise-card p {
+            color: #666;
+        }
+
+
+        /* =========================
+           EXPERIENCE
+        ========================= */
+
+        .experience-card {
+            border-top: 1px solid #ccc;
+            padding: 45px 0;
+
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+        }
+
+        .company-name {
+            font-size: 34px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .company-role {
+            color: #777;
+        }
+
+        .experience-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .experience-content p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            border: 1px solid #ccc;
+            padding: 7px 13px;
+            border-radius: 50px;
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           CASE STUDIES
+        ========================= */
+
+        .case-study {
+            border-top: 1px solid #ccc;
+            padding: 50px 0;
+        }
+
+        .case-header {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 30px;
+        }
+
+        .case-number {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .case-title {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .case-description {
+            max-width: 700px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .case-process {
+            margin-top: 40px;
+
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+
+            border: 1px solid #ddd;
+        }
+
+        .process-item {
+            padding: 25px;
+            border-right: 1px solid #ddd;
+        }
+
+        .process-item:last-child {
+            border-right: none;
+        }
+
+        .process-item span {
+            font-size: 12px;
+            color: #999;
+            display: block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .process-item strong {
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           VIDEO
+        ========================= */
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .video-card {
+            background: #e9e9e7;
+            min-height: 280px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-card-content {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .play {
+            width: 60px;
+            height: 60px;
+
+            border-radius: 50%;
+
+            background: #171717;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 20px;
+        }
+
+        .video-title {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .video-role {
+            font-size: 13px;
+            color: #777;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            background: #171717;
+            color: white;
+        }
+
+        .contact .section-label {
+            color: #aaa;
+        }
+
+        .contact-title {
+            font-size: clamp(50px, 8vw, 100px);
+            line-height: 0.95;
+            letter-spacing: -4px;
+
+            margin-bottom: 50px;
+        }
+
+        .contact-description {
+            color: #aaa;
+            max-width: 550px;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-link {
+            border: 1px solid #555;
+            padding: 13px 20px;
+            border-radius: 50px;
+
+            transition: 0.2s;
+        }
+
+        .contact-link:hover {
+            background: white;
+            color: black;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #171717;
+            color: #777;
+
+            padding: 25px 0;
+
+            border-top: 1px solid #333;
+
+            font-size: 13px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            section {
+                padding: 75px 0;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 65px;
+                letter-spacing: -3px;
+            }
+
+            .hero-description {
+                font-size: 18px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-info {
+                grid-template-columns: 1fr;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-card {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .case-header {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .case-title {
+                font-size: 32px;
+            }
+
+            .case-process {
+                grid-template-columns: 1fr;
+            }
+
+            .process-item {
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .process-item:last-child {
+                border-bottom: none;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-title {
+                font-size: 60px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="nav-inner">
+
+        <a href="#home" class="logo">
+            HH.
+        </a>
+
+        <div class="nav-links">
+
+            <a href="#about">About</a>
+
+            <a href="#expertise">Expertise</a>
+
+            <a href="#experience">Experience</a>
+
+            <a href="#projects">Projects</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                Content Marketing · Digital Marketing
+            </div>
+
+            <h1>
+                Hà<br>
+                Hồng Hà
+            </h1>
+
+            <p class="hero-description">
+
+                I turn marketing objectives into
+                strategy, content and execution.
+
+            </p>
+
+            <a href="#experience" class="button">
+                View My Work →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-label">
+            01 — About Me
+        </div>
+
+        <div class="about-grid">
+
+            <div>
+
+                <h2 class="section-title">
+                    Marketing with
+                    a strategic mindset.
+                </h2>
+
+            </div>
+
+
+            <div>
+
+                <p class="about-text">
+
+                    I'm a Content Marketing professional
+                    with hands-on experience across
+                    marketing strategy, content planning,
+                    short-form video, digital marketing
+                    and event execution.
+
+                </p>
+
+                <br>
+
+                <p class="muted">
+
+                    My approach starts with understanding
+                    the audience and marketing problem,
+                    then translating insights into strategy,
+                    plans and content that can be executed.
+
+                </p>
+
+
+                <div class="about-info">
+
+                    <div class="info-box">
+
+                        <h4>Experience</h4>
+
+                        <p>
+                            Healthcare · Technology
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <h4>Focus</h4>
+
+                        <p>
+                            Content & Digital Marketing
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     EXPERTISE
+========================= -->
+
+<section id="expertise">
+
+    <div class="container">
+
+        <div class="section-label">
+            02 — Expertise
+        </div>
+
+        <h2 class="section-title">
+            What I do.
+        </h2>
+
+
+        <div class="expertise-grid">
+
+
+            <div class="expertise-card">
+
+                <div class="expertise-number">
+                    01
+                </div>
+
+                <h3>
+                    Marketing Strategy
+                </h3>
+
+                <p>
+                    Marketing strategy, marketing planning,
+                    content strategy and campaign direction.
+                </p>
+
+            </div>
+
+
+            <div class="expertise-card">
+
+                <div class="expertise-number">
+                    02
+                </div>
+
+                <h3>
+                    Content
+                </h3>
+
+                <p>
+                    Content writing, educational content,
+                    social media content and video scripts.
+                </p>
+
+            </div>
+
+
+            <div class="expertise-card">
+
+                <div class="expertise-number">
+                    03
+                </div>
+
+                <h3>
+                    Video & Creative
+                </h3>
+
+                <p>
+                    Short-form video editing, visual content,
+                    creative execution and social assets.
+                </p>
+
+            </div>
+
+
+            <div class="expertise-card">
+
+                <div class="expertise-number">
+                    04
+                </div>
+
+                <h3>
+                    Digital Marketing
+                </h3>
+
+                <p>
+                    WordPress, email marketing and
+                    digital content management.
+                </p>
+
+            </div>
+
+
+            <div class="expertise-card">
+
+                <div class="expertise-number">
+                    05
+                </div>
+
+                <h3>
+                    Event Marketing
+                </h3>
+
+                <p>
+                    Event planning, communication,
+                    coordination and execution.
+                </p>
+
+            </div>
+
+
+            <div class="expertise-card">
+
+                <div class="expertise-number">
+                    06
+                </div>
+
+                <h3>
+                    Marketing Execution
+                </h3>
+
+                <p>
+                    Turning strategy into practical weekly
+                    plans and executable marketing activities.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     EXPERIENCE
+========================= -->
+
+<section id="experience">
+
+    <div class="container">
+
+        <div class="section-label">
+            03 — Experience
+        </div>
+
+        <h2 class="section-title">
+            Selected experience.
+        </h2>
+
+
+
+        <!-- TIARA -->
+
+        <div class="experience-card">
+
+            <div>
+
+                <div class="company-name">
+                    TIARA Healthcare
+                </div>
+
+                <div class="company-role">
+                    Marketing / Content Marketing
+                </div>
+
+                <p class="muted">
+                    Nov 2025 — Present
+                </p>
+
+            </div>
+
+
+            <div class="experience-content">
+
+                <h3>
+                    Strategy · Content · Video · Digital · Events
+                </h3>
+
+                <p>
+
+                    Hands-on experience across marketing strategy,
+                    weekly marketing planning, content strategy,
+                    content production, short-form video,
+                    WordPress, email marketing and event execution.
+
+                </p>
+
+
+                <div class="tag-list">
+
+                    <span class="tag">
+                        Marketing Strategy
+                    </span>
+
+                    <span class="tag">
+                        Marketing Plan
+                    </span>
+
+                    <span class="tag">
+                        Content Strategy
+                    </span>
+
+                    <span class="tag">
+                        Content
+                    </span>
+
+                    <span class="tag">
+                        Video
+                    </span>
+
+                    <span class="tag">
+                        WordPress
+                    </span>
+
+                    <span class="tag">
+                        Email Marketing
+                    </span>
+
+                    <span class="tag">
+                        Events
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DTSOFT -->
+
+        <div class="experience-card">
+
+            <div>
+
+                <div class="company-name">
+                    DTSoft
+                </div>
+
+                <div class="company-role">
+                    Content & Event Marketing
+                </div>
+
+                <p class="muted">
+                    Sep 2024 — Oct 2025
+                </p>
+
+            </div>
+
+
+            <div class="experience-content">
+
+                <h3>
+                    Content · Catalog · Events · MC
+                </h3>
+
+                <p>
+
+                    Worked on content creation, catalog design,
+                    event planning and event execution,
+                    including MC responsibilities.
+
+                </p>
+
+
+                <div class="tag-list">
+
+                    <span class="tag">
+                        Content Writing
+                    </span>
+
+                    <span class="tag">
+                        Catalog Design
+                    </span>
+
+                    <span class="tag">
+                        Event Planning
+                    </span>
+
+                    <span class="tag">
+                        MC
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     CASE STUDIES
+========================= -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <div class="section-label">
+            04 — Selected Projects
+        </div>
+
+        <h2 class="section-title">
+            How I think and execute.
+        </h2>
+
+
+
+        <!-- PROJECT 01 -->
+
+        <div class="case-study">
+
+            <div class="case-header">
+
+                <div class="case-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h3 class="case-title">
+                        Autism Content Strategy
+                    </h3>
+
+                    <p class="case-description">
+
+                        Developing educational content around
+                        autism to support audience awareness,
+                        trust and consideration of healthcare
+                        information and solutions.
+
+                    </p>
+
+
+                    <div class="case-process">
+
+                        <div class="process-item">
+
+                            <span>
+                                Problem
+                            </span>
+
+                            <strong>
+                                Audience needs
+                                reliable information
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Objective
+                            </span>
+
+                            <strong>
+                                Build awareness
+                                and trust
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Strategy
+                            </span>
+
+                            <strong>
+                                Education-first
+                                communication
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Execution
+                            </span>
+
+                            <strong>
+                                Content + Video
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Result
+                            </span>
+
+                            <strong>
+                                Add actual
+                                results here
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROJECT 02 -->
+
+        <div class="case-study">
+
+            <div class="case-header">
+
+                <div class="case-number">
+                    02
+                </div>
+
+                <div>
+
+                    <h3 class="case-title">
+                        Healthcare Short-form Video
+                    </h3>
+
+                    <p class="case-description">
+
+                        Turning healthcare topics into
+                        short-form videos through research,
+                        scripting, editing and visual storytelling.
+
+                    </p>
+
+
+                    <div class="case-process">
+
+                        <div class="process-item">
+
+                            <span>
+                                Brief
+                            </span>
+
+                            <strong>
+                                Marketing objective
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Research
+                            </span>
+
+                            <strong>
+                                Topic & audience
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Script
+                            </span>
+
+                            <strong>
+                                Hook + Value + CTA
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Edit
+                            </span>
+
+                            <strong>
+                                Short-form video
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Result
+                            </span>
+
+                            <strong>
+                                Add actual
+                                results here
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROJECT 03 -->
+
+        <div class="case-study">
+
+            <div class="case-header">
+
+                <div class="case-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h3 class="case-title">
+                        Event Marketing
+                    </h3>
+
+                    <p class="case-description">
+
+                        Supporting event planning and marketing
+                        execution from planning to communication
+                        and on-ground activities.
+
+                    </p>
+
+
+                    <div class="case-process">
+
+                        <div class="process-item">
+
+                            <span>
+                                Objective
+                            </span>
+
+                            <strong>
+                                Event goal
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Planning
+                            </span>
+
+                            <strong>
+                                Event marketing plan
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Content
+                            </span>
+
+                            <strong>
+                                Communication
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Execution
+                            </span>
+
+                            <strong>
+                                Event operations
+                            </strong>
+
+                        </div>
+
+
+                        <div class="process-item">
+
+                            <span>
+                                Result
+                            </span>
+
+                            <strong>
+                                3 events/year
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     VIDEO SHOWCASE
+========================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-label">
+            05 — Video Showcase
+        </div>
+
+        <h2 class="section-title">
+            Selected video work.
+        </h2>
+
+
+        <div class="video-grid">
+
+
+            <!-- VIDEO 01 -->
+
+            <a href="#" class="video-card">
+
+                <div class="video-card-content">
+
+                    <div class="play">
+                        ▶
+                    </div>
+
+                    <div class="video-title">
+                        Healthcare Educational Video
+                    </div>
+
+                    <div class="video-role">
+                        Script · Edit
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- VIDEO 02 -->
+
+            <a href="#" class="video-card">
+
+                <div class="video-card-content">
+
+                    <div class="play">
+                        ▶
+                    </div>
+
+                    <div class="video-title">
+                        Autism Content Video
+                    </div>
+
+                    <div class="video-role">
+                        Research · Script · Edit
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- VIDEO 03 -->
+
+            <a href="#" class="video-card">
+
+                <div class="video-card-content">
+
+                    <div class="play">
+                        ▶
+                    </div>
+
+                    <div class="video-title">
+                        Wellness Content
+                    </div>
+
+                    <div class="video-role">
+                        Script · Editing
+                    </div>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- VIDEO 04 -->
+
+            <a href="#" class="video-card">
+
+                <div class="video-card-content">
+
+                    <div class="play">
+                        ▶
+                    </div>
+
+                    <div class="video-title">
+                        Social Media Video
+                    </div>
+
+                    <div class="video-role">
+                        Content · Editing
+                    </div>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="section-label">
+            06 — Contact
+        </div>
+
+        <h2 class="contact-title">
+            Let's work<br>
+            together.
+        </h2>
+
+        <p class="contact-description">
+
+            I'm open to freelance opportunities in
+            Content Marketing, Social Media,
+            Short-form Video and Digital Marketing.
+
+        </p>
+
+
+        <div class="contact-links">
+
+            <!-- THAY EMAIL CỦA BẠN -->
+
+            <a
+                href="mailto:YOUR_EMAIL@gmail.com"
+                class="contact-link">
+
+                Email
+
+            </a>
+
+
+            <!-- THAY LINK LINKEDIN -->
+
+            <a
+                href="#"
+                class="contact-link">
+
+                LinkedIn
+
+            </a>
+
+
+            <!-- THAY LINK FACEBOOK NẾU MUỐN -->
+
+            <a
+                href="#"
+                class="contact-link">
+
+                Facebook
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-inner">
+
+            <span>
+                © 2026 Hà Hồng Hà
+            </span>
+
+            <span>
+                Content Marketing · Digital Marketing
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>
