@@ -1,1578 +1,382 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Hà Hồng Hà | Marketing Portfolio</title>
-
-    <meta name="description" content="Hà Hồng Hà — Content Marketing & Digital Marketing Portfolio">
-
-    <style>
-        /* =========================
-           RESET
-        ========================= */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f7f7f5;
-            color: #171717;
-            line-height: 1.6;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-
-        /* =========================
-           GLOBAL
-        ========================= */
-
-        .container {
-            width: 90%;
-            max-width: 1180px;
-            margin: auto;
-        }
-
-        section {
-            padding: 110px 0;
-        }
-
-        .section-label {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #777;
-            margin-bottom: 20px;
-        }
-
-        .section-title {
-            font-size: 48px;
-            line-height: 1.1;
-            font-weight: 600;
-            margin-bottom: 50px;
-        }
-
-        .muted {
-            color: #666;
-        }
-
-
-        /* =========================
-           NAVBAR
-        ========================= */
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-
-            background: rgba(247,247,245,0.92);
-            backdrop-filter: blur(10px);
-
-            border-bottom: 1px solid #e5e5e5;
-        }
-
-        .nav-inner {
-            width: 90%;
-            max-width: 1180px;
-            margin: auto;
-
-            height: 72px;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            font-size: 14px;
-        }
-
-        .nav-links a {
-            color: #555;
-            transition: 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: #000;
-        }
-
-
-        /* =========================
-           HERO
-        ========================= */
-
-        .hero {
-            min-height: 100vh;
-
-            display: flex;
-            align-items: center;
-
-            padding-top: 120px;
-        }
-
-        .hero-content {
-            max-width: 1000px;
-        }
-
-        .hero-small {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: #777;
-
-            margin-bottom: 30px;
-        }
-
-        .hero h1 {
-            font-size: clamp(60px, 9vw, 125px);
-            line-height: 0.95;
-            letter-spacing: -5px;
-            font-weight: 600;
-
-            margin-bottom: 35px;
-        }
-
-        .hero-description {
-            max-width: 650px;
-            font-size: 22px;
-            color: #555;
-            margin-bottom: 40px;
-        }
-
-        .button {
-            display: inline-block;
-
-            padding: 15px 26px;
-
-            background: #171717;
-            color: white;
-
-            border-radius: 100px;
-
-            font-size: 14px;
-
-            transition: 0.25s;
-        }
-
-        .button:hover {
-            transform: translateY(-3px);
-            opacity: 0.85;
-        }
-
-
-        /* =========================
-           ABOUT
-        ========================= */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 80px;
-        }
-
-        .about-text {
-            font-size: 22px;
-            color: #444;
-        }
-
-        .about-info {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        .info-box {
-            border-top: 1px solid #ccc;
-            padding-top: 18px;
-        }
-
-        .info-box h4 {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-
-
-        /* =========================
-           EXPERTISE
-        ========================= */
-
-        .expertise-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1px;
-
-            background: #ddd;
-            border: 1px solid #ddd;
-        }
-
-        .expertise-card {
-            background: #f7f7f5;
-            padding: 40px;
-            min-height: 220px;
-        }
-
-        .expertise-number {
-            font-size: 13px;
-            color: #999;
-            margin-bottom: 30px;
-        }
-
-        .expertise-card h3 {
-            font-size: 28px;
-            margin-bottom: 15px;
-        }
-
-        .expertise-card p {
-            color: #666;
-        }
-
-
-        /* =========================
-           EXPERIENCE
-        ========================= */
-
-        .experience-card {
-            border-top: 1px solid #ccc;
-            padding: 45px 0;
-
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 50px;
-        }
-
-        .company-name {
-            font-size: 34px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .company-role {
-            color: #777;
-        }
-
-        .experience-content h3 {
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .experience-content p {
-            color: #555;
-            margin-bottom: 20px;
-        }
-
-        .tag-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            border: 1px solid #ccc;
-            padding: 7px 13px;
-            border-radius: 50px;
-            font-size: 13px;
-        }
-
-
-        /* =========================
-           CASE STUDIES
-        ========================= */
-
-        .case-study {
-            border-top: 1px solid #ccc;
-            padding: 50px 0;
-        }
-
-        .case-header {
-            display: grid;
-            grid-template-columns: 80px 1fr;
-            gap: 30px;
-        }
-
-        .case-number {
-            color: #999;
-            font-size: 14px;
-        }
-
-        .case-title {
-            font-size: 40px;
-            margin-bottom: 15px;
-        }
-
-        .case-description {
-            max-width: 700px;
-            color: #666;
-            font-size: 18px;
-        }
-
-        .case-process {
-            margin-top: 40px;
-
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-
-            border: 1px solid #ddd;
-        }
-
-        .process-item {
-            padding: 25px;
-            border-right: 1px solid #ddd;
-        }
-
-        .process-item:last-child {
-            border-right: none;
-        }
-
-        .process-item span {
-            font-size: 12px;
-            color: #999;
-            display: block;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .process-item strong {
-            font-size: 15px;
-        }
-
-
-        /* =========================
-           VIDEO
-        ========================= */
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .video-card {
-            background: #e9e9e7;
-            min-height: 280px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            position: relative;
-            overflow: hidden;
-        }
-
-        .video-card-content {
-            text-align: center;
-            padding: 30px;
-        }
-
-        .play {
-            width: 60px;
-            height: 60px;
-
-            border-radius: 50%;
-
-            background: #171717;
-            color: white;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            margin: 0 auto 20px;
-        }
-
-        .video-title {
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-
-        .video-role {
-            font-size: 13px;
-            color: #777;
-        }
-
-
-        /* =========================
-           CONTACT
-        ========================= */
-
-        .contact {
-            background: #171717;
-            color: white;
-        }
-
-        .contact .section-label {
-            color: #aaa;
-        }
-
-        .contact-title {
-            font-size: clamp(50px, 8vw, 100px);
-            line-height: 0.95;
-            letter-spacing: -4px;
-
-            margin-bottom: 50px;
-        }
-
-        .contact-description {
-            color: #aaa;
-            max-width: 550px;
-            font-size: 18px;
-            margin-bottom: 40px;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .contact-link {
-            border: 1px solid #555;
-            padding: 13px 20px;
-            border-radius: 50px;
-
-            transition: 0.2s;
-        }
-
-        .contact-link:hover {
-            background: white;
-            color: black;
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            background: #171717;
-            color: #777;
-
-            padding: 25px 0;
-
-            border-top: 1px solid #333;
-
-            font-size: 13px;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 768px) {
-
-            section {
-                padding: 75px 0;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 65px;
-                letter-spacing: -3px;
-            }
-
-            .hero-description {
-                font-size: 18px;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .about-info {
-                grid-template-columns: 1fr;
-            }
-
-            .expertise-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .experience-card {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .case-header {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .case-title {
-                font-size: 32px;
-            }
-
-            .case-process {
-                grid-template-columns: 1fr;
-            }
-
-            .process-item {
-                border-right: none;
-                border-bottom: 1px solid #ddd;
-            }
-
-            .process-item:last-child {
-                border-bottom: none;
-            }
-
-            .video-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-title {
-                font-size: 60px;
-            }
-
-            .footer-inner {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-
-    </style>
-</head>
-
-
-<body>
-
-
-<!-- =========================
-     NAVIGATION
-========================= -->
-
-<nav>
-
-    <div class="nav-inner">
-
-        <a href="#home" class="logo">
-            HH.
-        </a>
-
-        <div class="nav-links">
-
-            <a href="#about">About</a>
-
-            <a href="#expertise">Expertise</a>
-
-            <a href="#experience">Experience</a>
-
-            <a href="#projects">Projects</a>
-
-            <a href="#contact">Contact</a>
-
-        </div>
-
-    </div>
-
-</nav>
-
-
-
-<!-- =========================
-     HERO
-========================= -->
-
-<section class="hero" id="home">
-
-    <div class="container">
-
-        <div class="hero-content">
-
-            <div class="hero-small">
-                Content Marketing · Digital Marketing
-            </div>
-
-            <h1>
-                Hà<br>
-                Hồng Hà
-            </h1>
-
-            <p class="hero-description">
-
-                I turn marketing objectives into
-                strategy, content and execution.
-
-            </p>
-
-            <a href="#experience" class="button">
-                View My Work →
-            </a>
-
-        </div>
-
-    </div>
-
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồng Hà Portfolio</title>
+<meta name="claude:search" content="Website portfolio cá nhân của Hồng Hà, Marketing Executive. Trang trình bày hai dự án trọng tâm TIARA Healthcare Center và Maple Leaf Vietnam theo bối cảnh, insight, việc đã làm và kết quả, kèm video, poster, kế hoạch và quy trình tự động hóa. Có thêm dự án An Maison, DTSoft, Dr. Mommy, kinh nghiệm và liên hệ. Giao diện xanh nước biển và trắng, video đặt trong khung điện thoại. Còn gọi là CV online, hồ sơ năng lực, marketing portfolio.">
+<meta name="description" content="Portfolio của Hồng Hà, Marketing Executive: kế hoạch nội dung, video, thiết kế, website và tự động hóa marketing.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,800;1,500;1,600&display=swap">
+<style>
+/* Giao diện sáng: giấy kẻ ô, xanh nước biển, nhãn nghiêng viền nét đứt */
+:root,:root[data-theme]{color-scheme:light;--deep:#0a76bd;--sea:#1c98e2;--lit:#5cc0f7;--sky:linear-gradient(100deg,#0a6fb8,#2496e0);--ttl:linear-gradient(95deg,#0b4f9c,#0a7cc8 55%,#1c9ae4);--ink:#0b2a3f;--mute:#41596b;--paper:#f8fbfd;--grid:#dff0fa;--tint:#d6effd;--line:#96d2f4;
+--serif:"Playfair Display",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif;
+--bub:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 190'%3E%3Cg fill='%230a76bd'%3E%3Cg transform='translate(44 6) rotate(-14 34 30)'%3E%3Cpath d='M8 0h54a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H42L28 70l-2-14H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z'/%3E%3Cpath d='M35 45C8 28 20 9 35 20c15-11 27 8 0 25Z' fill='%23fff'/%3E%3C/g%3E%3Cg transform='translate(4 84) rotate(10 30 26)'%3E%3Cpath d='M8 0h46a8 8 0 0 1 8 8v34a8 8 0 0 1-8 8H24L12 62V50H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z'/%3E%3Cpath d='M22 19c0-13 19-13 19-1 0 8-9 8-9 16' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='3.4' fill='%23fff'/%3E%3C/g%3E%3Cg transform='translate(80 104) rotate(-7 30 26)'%3E%3Cpath d='M8 0h46a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8h-2v13L38 52H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z'/%3E%3Cpath d='M16 40V28m15 12V19m15 21V11' stroke='%23fff' stroke-width='7'/%3E%3C/g%3E%3Crect x='20' y='54' width='15' height='13' rx='3' transform='rotate(-20 27 60)'/%3E%3Crect x='76' y='172' width='13' height='11' rx='3' transform='rotate(18 82 177)'/%3E%3C/g%3E%3C/svg%3E");
+--folder:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cg transform='rotate(-7 50 42)'%3E%3Cpath d='M10 14h26l8 9h42v44H10Z' fill='%23003c66'/%3E%3Cpath d='M4 34h84l-6 40H12Z' fill='%23006eb0'/%3E%3C/g%3E%3C/svg%3E");
+--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cg transform='rotate(28 30 45)' fill='%230a76bd'%3E%3Cpath d='M22 4h16v10H22Zm0 13h16v46H22Zm0 49h16L30 86Z'/%3E%3C/g%3E%3C/svg%3E");
+--ring:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 90' preserveAspectRatio='none'%3E%3Cpath d='M212 9C120-1 18 10 8 44c-9 33 88 41 160 39 76-2 128-17 125-43C290 14 200 3 92 13' fill='none' stroke='%231c98e2' stroke-width='2.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);font-variant-numeric:lining-nums;overflow-x:clip;background:linear-gradient(var(--grid) 1px,#0000 1px) 50% 0/36px 36px,linear-gradient(90deg,var(--grid) 1px,#0000 1px) 50% 0/36px 36px,var(--paper)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+img{display:block;width:100%;height:auto}a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #d97706;outline-offset:3px}
+.band{overflow-x:clip;padding:clamp(56px,7.5vw,104px) max(5vw,18px)}.in{max-width:1120px;margin:auto;position:relative}
+.pale{background:#e8f6fe}
+i.s{font-style:italic;font-weight:600}
+h1,h2{font-family:var(--serif);color:var(--deep);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(40px,5.6vw,66px);line-height:1.1}
+h2 i.s{display:block;color:var(--ink);font-size:.62em;line-height:1.25;padding-left:.9em;letter-spacing:-.01em}
+h3{font:700 clamp(23px,2.5vw,28px)/1.3 var(--sans);letter-spacing:-.02em;color:var(--deep);margin:clamp(48px,6vw,76px) 0 20px}
+/* Hai nhãn ghép: nét đứt và nền đặc */
+.tag{display:inline-block;font-family:var(--serif);font-style:italic;font-weight:600;line-height:1.2;padding:.12em .5em .2em;border:2px dashed var(--sea);border-radius:.22em;background:var(--paper);color:var(--deep);transform:rotate(-4deg)}
+.tag.on{border:2px solid var(--lit);background:var(--deep);color:#fff;transform:rotate(1.2deg);margin-left:-.18em;position:relative}
+.cs{font-size:clamp(34px,4.7vw,56px);line-height:1.35}.cs .tag.on{font-size:.72em;margin-left:-.3em}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--lit);padding:0 max(5vw,18px)}
+nav .in{display:flex;align-items:center;gap:30px;min-height:58px}
+nav b{font:italic 600 24px var(--serif);margin-right:auto;white-space:nowrap;color:var(--deep)}
+nav a{text-decoration:none;font-weight:600;font-size:16px;padding:12px 0;white-space:nowrap}
+nav a:hover{color:var(--sea);text-decoration:underline;text-underline-offset:6px}
+.hero{padding-block:clamp(44px,5vw,72px) clamp(56px,7vw,96px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.tx{width:min(100%,590px);text-align:center;position:relative;z-index:1}
+h1{line-height:1}h1 .tag{font-size:clamp(52px,7.2vw,88px)}
+h1 b{display:block;font-weight:800;font-size:clamp(58px,8.6vw,98px);letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.role{font:italic 600 clamp(23px,2.4vw,28px) var(--serif);margin-top:8px}
+.hl{background:var(--tint);border-left:5px solid var(--lit);padding:14px 20px;text-align:left}
+.lead{margin-top:26px;font-size:17px}.lead strong,.hl strong{color:var(--deep)}.lead strong{display:block;font-size:19px;margin-bottom:2px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font:600 16px var(--sans);text-decoration:none;border:2px solid var(--lit);color:var(--deep);background:var(--paper);cursor:pointer}
+.btn.w{background:var(--deep);color:#fff}.btn:hover{background:var(--tint)}.btn.w:hover{background:var(--ink);border-color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(40px,7vw,100px);align-items:center}
+.big{margin-top:26px;font-size:18px}.big .hl{font-size:19px;line-height:1.5}.big p+p{padding-left:25px}
+.yr{position:relative;transform:rotate(-1.5deg)}
+.yr h2{color:var(--ink);font-size:clamp(38px,4.6vw,54px)}.yr h2 u{text-decoration:none;display:inline-block;color:var(--deep);font-size:1.6em;line-height:1;padding:.12em .34em .2em;margin:0 -.1em;background:var(--ring) center/100% 100% no-repeat}
+.yr h2 i.s{padding-left:0;font-size:.52em;margin-top:8px}
+.sub2{margin-top:16px;max-width:70ch}
+.nam{padding-top:0}.nam h3{margin-top:0}
+.win{border:2px solid var(--lit);background:#fff;position:relative}
+.nam .in::after{content:"";position:absolute;right:24px;top:-26px;width:58px;height:87px;background:var(--pen) center/contain no-repeat}
+.bar0{display:flex;align-items:center;gap:8px;padding:7px 16px;background:var(--deep);color:#fff}.bar0 i{margin-right:auto;font-family:var(--serif);font-size:18px}.bar0 span{width:12px;height:12px;border:2px solid #fff;border-radius:3px}
+.win ul{display:flex;flex-wrap:wrap;justify-content:center}
+.pills{gap:14px 12px;max-width:900px;margin:0 auto;padding:clamp(28px,4vw,48px) 18px}.pills li{border:2px solid var(--lit);border-radius:8px;padding:7px 18px;font-weight:600;background:#fff}.pills li.on{background:var(--deep);color:#fff}.pills li:nth-child(4n+2){border-style:dashed}.pills li:nth-child(3n+1){transform:rotate(-2deg)}.pills li:nth-child(4n+2){transform:rotate(1.6deg)}
+.win .logos{gap:22px 7px;padding:26px 14px;background:var(--tint)}.logos li{width:88px;text-align:center;font-size:14px;line-height:1.35;font-weight:500}
+.logos span{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:12px;background:#fff}.logos svg{width:36px;height:36px;display:block}
+.head{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px 56px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.meta{font-weight:600;margin-top:14px}
+.note{border-left:5px solid var(--lit);background:var(--paper);padding:18px 24px 20px;margin:0 0 clamp(48px,6vw,76px)}
+.ph2{margin:16px 0 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:6px}.ph2 li{border-top:8px solid var(--line);padding-top:8px}.ph2 li+li{border-color:var(--deep)}.ph2 b{display:block}
+.head+h3{margin-top:0}
+/* Kết quả: bảng kẻ dòng, số lớn */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:2px solid var(--lit)}
+.nums>div{padding:26px clamp(16px,2.4vw,32px) 28px}.nums>div+div{border-left:1px solid var(--line)}.nums>div:first-child{padding-left:0}.nums>div:last-child{padding-right:0}
+.nums em{display:block;font-style:normal;font-weight:600;margin-bottom:6px}
+.nums b{display:inline-block;font:800 clamp(38px,4.3vw,56px)/1.15 var(--serif);letter-spacing:-.025em;color:var(--deep);white-space:nowrap}
+.kq3>div:first-child b{background:var(--ring) center/100% 100% no-repeat;padding:.26em .38em .24em;margin:-.2em 0 -.12em -.38em}
+.nums span{display:block;margin-top:6px}
+.did{font-size:16px;margin-top:16px;color:var(--mute)}.did strong{color:var(--deep)}
+.src{font-size:15px;color:var(--mute);margin-top:16px}
+.ticks li{border-left:3px solid var(--lit);padding:2px 0 2px 18px;margin-bottom:20px}.ticks li:last-child{margin-bottom:0}
+.ticks b{color:var(--deep)}
+.ticks.c2{columns:2;column-gap:56px}.ticks.c2 li{break-inside:avoid}
+/* Khối AI: nền xanh đặc */
+.panel{background:var(--deep);color:#fff;padding:clamp(28px,4.4vw,56px);margin-top:clamp(56px,7vw,88px);position:relative}.panel h3{margin:0;color:#fff;font:italic 600 clamp(30px,3.8vw,44px)/1.2 var(--serif)}
+.skills{columns:2;column-gap:56px;margin-top:26px}.skills>div{break-inside:avoid;padding:14px 0;border-top:1px solid #ffffff59}.skills strong{display:block;font-size:18px}
+.some{margin-top:clamp(48px,6vw,76px)}.some+h3{margin-top:36px}
+.sub{margin:-8px 0 22px;max-width:75ch}
+.mid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(48px,6vw,72px)}.mid h3{margin-top:0}
+/* Video: điện thoại đứng trên dải xanh */
+.v{display:block;width:100%;border:0;padding:0;background:none;font:500 15px/1.45 var(--sans);text-decoration:none;color:inherit;text-align:left;cursor:pointer}
+.ph{position:relative;display:block;border:6px solid var(--ink);border-radius:22px;overflow:hidden;margin-bottom:12px;background:var(--ink)}
+.vids .ph::after{content:"";position:absolute;left:50%;top:0;width:34%;height:11px;margin-left:-17%;background:var(--ink);border-radius:0 0 9px 9px}
+.ph img{aspect-ratio:9/16;object-fit:cover;transition:transform .25s}.v:hover img{transform:scale(1.03)}.v:hover em{text-decoration:underline;text-underline-offset:4px}
+.ph svg{position:absolute;right:10px;bottom:10px;width:42px;filter:drop-shadow(0 2px 6px #0006)}.c .ph svg{right:auto;bottom:auto;left:50%;top:50%;width:52px;margin:-26px}
+.v em{display:block;font-style:normal}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.stage{margin-inline:calc(50% - 50vw);padding:4px max(5vw,calc(50vw - 560px)) 28px;background:linear-gradient(var(--deep),var(--deep)) 0 100%/100% 170px no-repeat;color:#fff;display:flex;align-items:flex-start;gap:18px;justify-content:space-between}
+.stage .v{flex:1 1 0;max-width:220px}.stage .ph{border-color:var(--ink);box-shadow:0 0 0 2px #fff6}
+.stage.m{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px;padding-block:34px 36px;background:var(--deep)}.stage.m .v{max-width:none}.stage.m5{grid-template-columns:repeat(10,minmax(0,1fr))}.stage.m5 .v{grid-column:span 2}.stage.m5 .v:nth-child(6){grid-column:2/span 2}
+.stage.t{justify-content:center;gap:clamp(18px,5vw,64px)}
+.tvc{max-width:680px}.tvc .ph{border-radius:0;border-width:2px;border-color:var(--deep)}.tvc .ph img{aspect-ratio:16/9}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 26px;align-items:start}
+.gal figure{grid-column:span var(--w,4)}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;transition:transform .2s}
+.shot img{aspect-ratio:var(--r,1);object-fit:cover;object-position:left top}
+.gal figure:not(.w) .shot{padding:10px;border:0;box-shadow:0 1px 2px #0b2a3f40,0 8px 18px #0b2a3f1f}
+.gal figure:not(.w):nth-child(3n+1) .shot{transform:rotate(-1.1deg)}.gal figure:not(.w):nth-child(3n) .shot{transform:rotate(.9deg)}.gal figure:not(.w) .shot:hover{transform:rotate(0)}
+.w .shot{border:2px solid var(--lit)}.w .shot::before{content:"";display:block;height:22px;background:radial-gradient(circle,#fff 3.5px,#0000 4px) 100% 50%/16px 16px repeat-x,var(--deep);background-size:16px 16px,auto;background-repeat:no-repeat;background-image:radial-gradient(circle,#fff 3.5px,#0000 4px),radial-gradient(circle,#fff 3.5px,#0000 4px),radial-gradient(circle,#fff 3.5px,#0000 4px);background-position:calc(100% - 6px) 50%,calc(100% - 24px) 50%,calc(100% - 42px) 50%;background-size:14px 14px}
+figcaption{font:italic 500 17px/1.4 var(--serif);margin-top:12px;color:var(--ink)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.duo>div:first-child{padding-right:clamp(24px,4vw,52px)}.duo>div+div{padding-left:clamp(24px,4vw,52px);border-left:2px solid var(--lit)}
+.duo h2{font-size:clamp(36px,4.4vw,50px)}
+.duo .nums{margin:26px 0 32px;font-size:15px;line-height:1.45}.duo .nums>div{padding:16px 12px}.duo .nums>div:first-child{padding-left:0}.duo .nums b{font-size:clamp(30px,3vw,38px)}
+.duo .gal,.duo .vids{margin-top:32px}.duo .vids{max-width:360px}
+.links{margin-top:20px}.links a{color:var(--deep);font-weight:600;text-underline-offset:4px;display:inline-block;padding:6px 0;margin-right:22px}
+.tl{margin-top:36px;border-bottom:2px solid var(--lit)}.tl li{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.2fr);gap:4px 28px;padding:20px 0;border-top:1px solid var(--line)}.tl li:first-child{border-top:2px solid var(--lit)}
+.tl time{font:italic 600 19px var(--serif);color:var(--deep)}.tl strong{font-size:19px;line-height:1.4}
+.edu{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}.edu li{border-left:5px solid var(--lit);background:var(--tint);padding:18px 22px}.edu img{display:none}.edu strong{display:block;font-size:20px;line-height:1.35;color:var(--deep)}
+.nums b,.tl time,figcaption{font-variant-numeric:lining-nums!important}
+/* Liên hệ */
+.ct{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:center;position:relative}
+.me{position:relative;background:#fff;padding:14px 14px 58px;transform:rotate(-2.5deg);box-shadow:0 1px 2px #0b2a3f40,0 14px 30px #0b2a3f2e}.me img{aspect-ratio:4/5;object-fit:cover;object-position:50% 38%}
+.me figcaption{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font:italic 600 24px var(--serif);color:var(--deep)}
+.me::before{content:"";position:absolute;z-index:1;left:50%;top:-16px;width:120px;height:34px;margin-left:-60px;background:#9cc8e4d9;transform:rotate(2deg)}
+.ct .role{margin-top:4px}
+.ct dl{margin-top:22px;border-top:2px solid var(--lit)}.ct dl div{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ct dt{color:var(--mute)}.ct dd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;font-size:clamp(18px,2vw,22px);font-weight:600;overflow-wrap:anywhere;min-height:44px}
+.ct dd .btn{min-height:44px;padding:0 16px;font-size:15px}
+.ct .hl{margin-top:26px;font-size:18px}.ct .hl strong{display:block;font-size:20px;line-height:1.45;margin-bottom:4px}
+.ct .btns{justify-content:flex-start}
+.ct .bubs{right:0;top:-34px}
+dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh;margin:auto}dialog::backdrop{background:#00263df0}
+dialog img{width:auto;max-width:94vw;max-height:80vh;margin:auto}
+dialog p{color:#fff;padding:12px 0;display:flex;gap:16px;align-items:center;justify-content:space-between}
+@media(max-width:860px){.two,.head,.mid,.duo,.edu{grid-template-columns:minmax(0,1fr)}.duo>div:first-child{padding:0 0 56px}.duo>div+div{padding:48px 0 0;border-left:0;border-top:2px solid var(--lit)}.ticks.c2{columns:1}.gal figure{grid-column:span var(--t,6)}.tl li{grid-template-columns:minmax(0,1fr)}.nums b{font-size:clamp(30px,4.5vw,38px)}.mid .vids{max-width:380px}
+.stage.m{display:flex;gap:16px}.stage:not(.t){overflow-x:auto;scroll-snap-type:x proximity;justify-content:flex-start}.stage:not(.t) .v{flex:0 0 168px;scroll-snap-align:center}
+.ct{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:36px}.ct dl div{grid-template-columns:minmax(0,1fr)}.ct .bubs{display:none}}
+@media(max-width:620px){body{font-size:16px}nav b{display:none}nav .in{justify-content:space-between;gap:10px}nav a{font-size:15px}
+.cs .tag.on{margin-left:-.1em;font-size:.64em}
+.skills{columns:1}.ph2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nums:not(.duo .nums){grid-template-columns:minmax(0,1fr)}.nums:not(.duo .nums)>div{padding:22px 0}.nums:not(.duo .nums)>div+div{border-left:0;border-top:1px solid var(--line)}.nums:not(.duo .nums) b{font-size:42px}.duo .nums>div{padding:14px 9px}
+.pills{gap:10px 8px;padding:24px 10px}.pills li{font-size:15px;padding:5px 12px}.gal{gap:24px 16px}figcaption{font-size:16px}
+.stage.t{gap:12px}.stage.t .v{font-size:14px}.stage.t .ph{border-width:4px;border-radius:16px}.stage.t .ph svg{width:30px;right:6px;bottom:6px}
+.big p+p{padding-left:0}.ct{grid-template-columns:minmax(0,1fr)}.me{width:min(270px,80%);margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.tx{width:min(100%,640px)}.hero .hl{max-width:590px;margin-inline:auto}
+h1 .nm{display:block;white-space:nowrap}h1 .tag{font-size:clamp(32px,5vw,60px)}.me figcaption{font-size:21px}
+h3.pjn{font:800 clamp(34px,4.4vw,52px)/1.15 var(--serif);margin:clamp(64px,8vw,104px) 0 14px}.pjn+h3,.pjn+p+h3{margin-top:30px}.some{margin:0;max-width:75ch}
+/* Điểm nhấn vàng cam, dùng ít */
+:root,:root[data-theme]{--hot:#ffa928}
+.yr h2 u,.kq3>div:first-child b{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 90' preserveAspectRatio='none'%3E%3Cpath d='M212 9C120-1 18 10 8 44c-9 33 88 41 160 39 76-2 128-17 125-43C290 14 200 3 92 13' fill='none' stroke='%23f7941d' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.btn.w{background:var(--hot);border-color:var(--hot);color:var(--ink)}.btn.w:hover{background:#ffbf5c;border-color:#ffbf5c;color:var(--ink)}
+.hero .hl,.ct .hl{border-left-color:var(--hot)}.me::before{background:#ffbd57e6}
+/* Bo góc và làm mềm các khung; poster giữ nguyên */
+:root,:root[data-theme]{--red:#d63d1f}
+.win{border:0;border-radius:26px;overflow:hidden;box-shadow:0 10px 34px #00528a1f}.bar0{padding:11px 22px}.bar0 span{border:0;background:#ffffff8c;border-radius:50%}
+.pills li{border-radius:999px;border-width:1.5px;padding:8px 20px}.logos span{border-radius:18px}.btn{border-radius:999px}
+.note{border:0;border-radius:24px;padding:24px 30px;background:#fff}.ph2 li{border:0;padding:0}.ph2 li::before{content:"";display:block;height:10px;border-radius:9px;background:#9ccbe8;margin-bottom:10px}.ph2 li+li::before{background:var(--hot)}
+.gal .w .shot{border:0;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px #00528a24}
+.tvc .ph{border:0;border-radius:24px}.edu li{border:0;border-radius:24px;padding:24px 28px}
+.tag,.tag.on{border-radius:.42em}
+/* Kết quả: chữ màu, không khoanh */
+.yr h2 u,.kq3>div:first-child b{background:none;padding:0;margin:0}.yr h2 u{padding:0 .06em}
+.yr h2 u,.kq3>div:first-child b,.kpi{color:var(--red)}
+.kpi{display:block;font-size:22px;line-height:1.3;margin-top:8px;letter-spacing:-.01em}
+/* Dấu tích đầu dòng */
+.ticks li{border:0;padding:0 0 0 38px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23fff'/%3E%3Cpath d='m6.500 12.500 4 4 7.500-9' fill='none' stroke='%231c98e2' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain}
+.duo .ticks li::before,section:not(.pale) .ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23d6effd'/%3E%3Cpath d='m6.500 12.500 4 4 7.500-9' fill='none' stroke='%231c98e2' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* Câu nổi bật */
+.lead{margin:22px auto 0;max-width:560px}.lead strong{font:italic 600 clamp(23px,2.5vw,29px)/1.4 var(--serif);margin-bottom:8px;text-wrap:balance}
+.lead strong span{display:block}.lead u{text-decoration:none;white-space:nowrap;padding-bottom:.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8C30 3 70 2 117 5 90 5 60 7 38 10' fill='none' stroke='%23ffa928' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 100%/100% .34em no-repeat}
+.say strong{color:var(--deep)}.big .say{font-size:20px;line-height:1.5}.big p+p{padding-left:0;margin-top:14px}.ct .say{margin-top:18px;font-size:18px}.ct .say strong{display:block;font:italic 600 clamp(22px,2.3vw,27px)/1.4 var(--serif);margin-bottom:6px;text-wrap:balance}
+.face{position:relative;width:min(100%,300px);margin:0 auto 0 0}.face::before{content:"";position:absolute;inset:26px -26px -26px 26px;border-radius:150px 150px 36px 36px;background:#cfe4f2}
+.face img{position:relative;width:100%;aspect-ratio:3/4.1;object-fit:cover;object-position:50% 34%;border-radius:150px 150px 36px 36px;border:7px solid #fff;box-shadow:0 14px 34px #00528a2e}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);gap:40px;justify-items:center}.face{width:min(62vw,250px);margin:0 auto}.face::before{inset:18px -18px -18px 18px}}
+@media(max-width:560px){.note{padding:20px;border-radius:20px}.win{border-radius:22px}}
+/* Xanh trời: tiêu đề chuyển sắc, khung viền sáng */
+h1 b,h2:not(.cs):not(.yr h2),h3,.big h4{background:var(--ttl);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;max-width:100%;padding-block:.16em;margin-block-end:-.16em}h3{margin-block-end:12px}h3.pjn{margin-block-end:0}
+h1 b{margin-inline:auto;margin-top:-.06em}h2 i.s{color:var(--ink)}
+.big h4{font:700 20px/1.4 var(--sans);margin:22px 0 0;padding:0}.big h4+p{margin-top:4px!important}
+.tag.on,.bar0{background:var(--sky);border-color:transparent}.tag{border-color:var(--lit)}
+.stage.m{background:linear-gradient(120deg,#8bd0f8,#c3e8fd);color:var(--ink)}.stage .ph,.ph{border-color:#fff;background:#fff;box-shadow:0 0 0 2px var(--lit),0 10px 24px #0a76bd2e}.vids .ph::after{background:#fff}
+.win,.note,.gal .w .shot,.edu li{box-shadow:0 0 0 2px #a9dcfa,0 10px 30px #0a76bd1c}.tvc .ph{box-shadow:0 0 0 2px var(--lit),0 10px 24px #0a76bd2e}
+.w .shot::before{background-color:#2496e0}.face::before{background:#b5e1fb}.face img{box-shadow:0 0 0 2px var(--lit),0 14px 34px #0a76bd2e}
+/* Chuyển động: nhẹ, chạy một lần khi cuộn tới; tắt khi máy đặt giảm chuyển động */
+@keyframes rise{from{opacity:0;translate:var(--x,0) var(--y,30px);scale:var(--s,1)}to{opacity:1;translate:0 0;scale:1}}
+@keyframes wipe{from{background-size:0 .34em}to{background-size:100% .34em}}
+@keyframes grow{from{scale:0 1}to{scale:1 1}}
+@keyframes sway{50%{translate:0 -10px}}@keyframes sway2{50%{translate:8px 7px}}
+@keyframes beat{0%{box-shadow:0 0 0 0 #ffa92899}70%,100%{box-shadow:0 0 0 16px #ffa92800}}
+.pg{position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:0 0}
+nav a{background:linear-gradient(var(--hot),var(--hot)) 50% calc(100% - 7px)/0 3px no-repeat;transition:background-size .3s,color .2s}nav a:hover{text-decoration:none}nav a:hover,nav a.cur{color:var(--deep);background-size:100% 3px}
+.btn,.logos span,.ph,.pills li{transition:translate .25s,box-shadow .25s,background-color .2s,border-color .2s}
+@media(prefers-reduced-motion:no-preference){
+.hero .tag,.hero h1 b,.hero .role,.hero .lead,.hero .btns,.face{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero .tag{--x:-60px;--y:0}.hero .tag.on{--x:60px;animation-delay:.15s}.hero h1 b{--s:.9;animation-delay:.35s}.hero .role{animation-delay:.55s}.hero .lead{animation-delay:.7s}.hero .btns{animation-delay:.9s}.face{--y:50px;animation-delay:.3s}
+.hero .lead u{animation:wipe .7s 1.4s ease-out both}
+.face img{animation:sway 6s 1.2s ease-in-out infinite}.face::before{animation:sway2 6s 1.2s ease-in-out infinite}
+.hero .btn.w{animation:beat 1.8s 2s 3}
+.mv .rv{opacity:0}.mv .rv.go{animation:rise .7s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+.mv .ph2 li::before{transform-origin:0 0}.mv .ph2.rv li::before{scale:0 1}.mv .ph2.rv.go li::before{animation:grow .8s .3s ease-out both}.mv .ph2.rv.go li+li::before{animation-delay:1s}
+}
+@media(prefers-reduced-motion:no-preference){.hero.off,.hero.off *,.hero.off *::before{animation:none!important}
+.nam .in::after{animation:sway 4s ease-in-out infinite}.logos span{animation:bob 3.6s ease-in-out infinite}.logos li:nth-child(2n) span{animation-delay:-1.2s}.logos li:nth-child(3n) span{animation-delay:-2.3s}
+.me img{animation:none}.edu img,.kpi{transform-origin:0 50%}.kpi{animation:pop 2.6s ease-in-out infinite}}
+@keyframes bob{50%{translate:0 -5px}}@keyframes pop{50%{scale:1.05}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.btn:hover,.pills li:hover{translate:0 -3px}.logos li:hover span{translate:0 -6px;box-shadow:0 8px 18px #0a76bd33}.v:hover .ph{translate:0 -7px;box-shadow:0 0 0 2px var(--sea),0 18px 32px #0a76bd45}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+dialog video{display:block;max-width:94vw;max-height:82vh;margin:auto;border-radius:18px;background:#000}.ph video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.tvc .ph video{aspect-ratio:16/9}
+@media print{.mv .rv{opacity:1}}
+.fp{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;padding:6px 18px 6px 8px;border:1.5px solid var(--lit);border-radius:99px;background:var(--paper);color:var(--deep);font:600 15px/1.3 var(--sans);text-decoration:none;transition:translate .25s,box-shadow .25s,background-color .2s}
+.fp svg{width:30px;height:30px;flex:none;color:#0866ff}.fp b{font-weight:700}
+.fp:hover{background:var(--tint);translate:0 -2px;box-shadow:0 8px 18px rgba(10,118,189,.18)}.fp:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+</style></head><body>
+<nav aria-label="Điều hướng"><div class="in"><b>Trần Thị Hồng Hà</b><a href="#gioi-thieu">Giới thiệu</a><a href="#du-an">Dự án</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#lien-he">Liên hệ</a></div><span class="pg" aria-hidden="true"></span></nav>
+
+<header class="band hero"><div class="in">
+<div class="tx"><h1><span class="nm"><span class="tag">Trần Thị</span> <span class="tag on">Hồng Hà</span></span><b>PORTFOLIO</b></h1>
+<p class="role">Marketing Executive</p>
+<p class="lead"><strong>Tư duy marketing là <u>cốt lõi</u>, <span>AI là công cụ hỗ trợ.</span></strong> Mỗi nội dung bắt đầu từ insight khách hàng, gắn với mục tiêu kinh doanh và được đo lường bằng số liệu.</p>
+<div class="btns"><a class="btn w" href="#du-an">Xem dự án</a><a class="btn" href="#lien-he">Liên hệ</a></div></div>
+<figure class="face"><img src="img/chan-dung-ha.jpg" alt="Chân dung Trần Thị Hồng Hà" width="273" height="480"></figure>
+</div></header>
+
+<section class="band" id="gioi-thieu"><div class="in">
+<div class="two"><div><h2>Giới thiệu <i class="s">về bản thân</i></h2>
+<div class="big"><p class="say"><strong>Yêu thích cách làm marketing bắt đầu từ thấu hiểu khách hàng: khách hàng cần gì, mong muốn gì và còn do dự vì điều gì.</strong> Từ đó đáp ứng đúng nhu cầu, tối ưu bằng con số và dùng AI để tăng tốc độ, trong khi tư duy marketing giữ vai trò định hướng.</p>
+<h4>Định hướng phát triển</h4>
+<p>Phát triển chuyên sâu về chiến lược marketing dựa trên insight và dữ liệu, từ lập kế hoạch đến tối ưu chuyển đổi. Mục tiêu dài hạn là dẫn dắt trọn vẹn một chiến dịch và xây dựng quy trình marketing ứng dụng AI, mang lại tăng trưởng bền vững cho doanh nghiệp.</p></div></div><div class="yr"><h2>Hơn <u>2,5</u> năm <i class="s">kinh nghiệm content và marketing</i></h2></div></div>
+</div></section>
+
+<section class="band nam"><div class="in"><h3>Năng lực và công cụ</h3><div class="win"><div class="bar0" aria-hidden="true"><i class="s">Trần Thị Hồng Hà</i><span></span><span></span><span></span></div><ul class="pills"><li>Nghiên cứu insight</li><li>Lập kế hoạch nội dung</li><li class=on>Viết bài chuyên sâu</li><li>Kịch bản video, TVC</li><li class=on>Chỉnh sửa, dựng video Anh – Việt</li><li class=on>Thiết kế ấn phẩm</li><li>Caption song ngữ Việt – Anh</li><li class=on>Email Marketing</li><li>Website và SEO</li><li>Truyền thông sự kiện</li><li>Quảng cáo Meta, TikTok</li><li class=on>AI Agent và tự động hóa</li><li>Phân tích số liệu</li></ul><ul class="logos"><li><span><svg viewBox="0 0 128 128" aria-hidden="true"><g fill="#00c4cc"><path d="M59.39.152c-.484.051-1.995.23-3.328.387c-5.374.613-11.468 2.227-16.816 4.48C19.891 13.106 5.324 30.849 1.305 51.2C.359 56.04.129 58.418.129 64c0 7.195.715 12.16 2.61 18.434c6.195 20.53 22.323 36.632 42.906 42.851c6.195 1.871 11.187 2.586 18.355 2.586c7.195 0 12.16-.715 18.434-2.61c20.53-6.195 36.632-22.323 42.851-42.906c1.871-6.195 2.586-11.187 2.586-18.355c0-3.047-.152-6.527-.332-7.809c-2.074-14.796-8.168-27.238-18.328-37.402C99.07 8.703 86.68 2.586 72.19.512c-1.996-.282-11.238-.54-12.8-.36m-20.863 40.32c1.36.41 1.996.794 2.918 1.715c1.793 1.82 2.203 2.817 2.203 5.555c0 2.051-.078 2.434-.691 3.508c-1.18 1.996-3.918 3.84-5.812 3.89c-1.333.028-1.278-.562.18-2.097c1.945-2.023 2.226-2.79 2.226-5.813c-.024-2.917-.383-3.914-1.739-4.734c-1.128-.691-2.355-.64-4.148.203c-4.66 2.23-9.703 9.653-11.672 17.258c-2.613 10.137 2.02 18.25 9.649 16.867c2.226-.41 6.425-2.558 8.246-4.25c1.508-1.379 1.508-1.406 1.66-3.12c.336-3.587 2.867-7.169 6.25-8.833c1.558-.77 1.945-.844 4.043-.844c1.996 0 2.457.102 3.43.637c3.097 1.77 2.457 5.89-.895 5.89c-1.945 0-2.945-1-1.535-1.534c1.383-.512.867-2.434-.742-2.868c-1.895-.488-4.047.793-5.403 3.25c-1.64 2.97-1.715 6.504-.156 8.114c1.512 1.613 3.406.336 4.867-3.329c.766-1.867 1.867-2.867 3.149-2.867c1.125 0 1.332.692.843 2.793c-.718 3.25-.23 4.094 1.793 3.098c.664-.309 1.766-1.023 2.43-1.535l1.254-1l.848-4.43c.922-4.965 1.277-5.633 3.172-5.988c1.82-.336 2.23.562 1.562 3.402l-.36 1.59l1.333-1.36c3.148-3.226 7.015-4.812 8.347-3.48c.715.715.637 1.613-.386 4.785c-.485 1.512-1.153 3.895-1.457 5.25c-.461 2.047-.489 2.535-.23 2.868c.82.972 3.327-.028 5.554-2.204l1.305-1.277l.156-2.844c.152-3.277.457-4.453 1.328-5.504c.82-.972 2.305-1.687 3.098-1.484c.793.207.793.973.078 3.227c-1 3.097-.895 10.238.129 10.238c.41 0 2.507-2.2 3.84-4.043l.996-1.36l-.793-.816c-1.383-1.46-1.715-2.406-1.715-4.789c0-1.738.129-2.379.562-3.227c.719-1.328 1.844-2.3 3.176-2.687c1.406-.434 3.148.281 3.863 1.562c.719 1.305.54 4.223-.383 6.223l-.664 1.457h.895c1.23 0 1.715-.305 3.918-2.379c1.152-1.101 2.484-2.05 3.48-2.511c3.918-1.84 8.528-.895 9.293 1.921c.64 2.254-.765 3.84-3.226 3.66c-1.766-.128-2.098-.59-1.074-1.456c1.843-1.54 0-3.508-2.637-2.793c-1.434.386-3.047 1.996-3.89 3.867c-1.692 3.738-.794 8.14 1.636 8.14c.973 0 2.691-1.921 3.355-3.789c.793-2.152 2.457-3.507 3.711-3.02c.692.255.743.946.309 3.122c-.488 2.383-.563 4.61-.18 5.633c.153.382.614 1.101 1.051 1.586c.816.921.844 1.254.152 1.691c-.332.23-.77.129-1.843-.46c-1.485-.77-2.766-2.153-3.227-3.458l-.281-.766l-1.024.766c-.59.41-1.511.871-2.047 1.023c-2.125.563-4.738-.894-5.964-3.351c-.489-.95-.641-3.738-.282-4.813c.204-.59.204-.59-.617-.18c-.433.231-1.355.485-2.07.563c-1.18.13-1.36.258-2.535 1.742c-1.664 2.07-4.61 4.864-5.813 5.454c-2.558 1.277-3.402.918-4.07-1.72l-.461-1.765l-1.102.973c-1.406 1.23-4.222 2.715-5.836 3.074c-1.535.332-3.175-.156-3.84-1.18c-.995-1.535-.663-4.785.922-9.164c1.176-3.25.333-3.3-2.636-.203c-2.203 2.328-3.149 3.992-3.762 6.578c-.64 2.688-1.41 3.66-3.148 4.07c-1.051.231-1.54-.41-1.332-1.816l.152-1.129l-.973.668c-1.383.946-3.125 1.817-4.328 2.149s-2.789-.024-3.172-.692c-.691-1.175-.691-1.175-1.765-.332c-2.332 1.895-5.66 1.356-7.348-1.152l-.54-.793l-1.687 1.562c-4.867 4.454-10.957 6.45-15.464 5.067c-5.735-1.738-8.907-6.656-8.856-13.746c.024-7.117 3.172-14.617 8.473-20.172c2.996-3.125 5.812-4.969 8.68-5.66c2.07-.512 3.328-.485 5.296.129zm0 0"/><path d="M90.418 58.676c-.563.562-.356 2.816.36 4.25c.359.742.742 1.332.87 1.332c.102 0 .332-.59.512-1.309c.64-2.66-.512-5.504-1.742-4.273m0 0"/></g></svg></span>Canva</li><li><span><svg viewBox="0 0 128 128" aria-hidden="true"><path fill="#001e36" d="M22.667 1.6h82.666C117.867 1.6 128 11.733 128 24.267v79.466c0 12.534-10.133 22.667-22.667 22.667H22.667C10.133 126.4 0 116.267 0 103.733V24.267C0 11.733 10.133 1.6 22.667 1.6"/><path fill="#31a8ff" d="M45.867 33.333c-1.6 0-3.2 0-4.853.054c-1.654.053-3.201.053-4.641.107c-1.44.053-2.773.053-4.053.106c-1.227.053-2.08.053-2.987.053c-.373 0-.533.213-.533.587v54.88c0 .48.213.694.64.694h10.347c.373-.054.64-.374.586-.747v-17.12c1.013 0 1.76 0 2.294.053c.533.053 1.386.053 2.666.053c4.374 0 8.374-.48 12-1.813c3.467-1.28 6.454-3.52 8.587-6.507q3.2-4.48 3.2-11.36c0-2.4-.426-4.693-1.226-6.933A17 17 0 0 0 64 39.36a19.05 19.05 0 0 0-7.147-4.374c-2.987-1.12-6.613-1.653-10.986-1.653m1.19 10.505c1.9.036 3.75.368 5.476 1.068c1.547.587 2.827 1.654 3.734 3.04a8.8 8.8 0 0 1 1.227 4.748c0 2.346-.534 4.16-1.654 5.493c-1.174 1.333-2.667 2.347-4.373 2.827c-1.974.64-4.054.959-6.134.959h-2.827c-.64 0-1.332-.053-2.079-.106v-17.92c.373-.054 1.12-.107 2.187-.053c1.013-.054 2.239-.054 3.626-.054q.41-.01.817-.002m44.73 2.723c-3.787 0-6.934.586-9.44 1.866c-2.293 1.067-4.267 2.773-5.6 4.906c-1.173 1.974-1.814 4.16-1.814 6.454a11.45 11.45 0 0 0 1.227 5.44a13.8 13.8 0 0 0 4.054 4.533a32.6 32.6 0 0 0 7.573 3.84c2.613 1.013 4.373 1.813 5.227 2.506c.853.694 1.28 1.387 1.28 2.134c0 .96-.587 1.867-1.44 2.24c-.96.48-2.4.747-4.427.747c-2.133 0-4.267-.267-6.294-.8a22.8 22.8 0 0 1-6.613-2.613c-.16-.107-.32-.16-.48-.053c-.16.106-.213.319-.213.479v9.28c-.053.427.213.8.587 1.013a21.5 21.5 0 0 0 5.44 1.707c2.4.48 4.799.693 7.252.693c3.84 0 7.041-.586 9.654-1.706c2.4-.96 4.48-2.613 5.973-4.747a12.4 12.4 0 0 0 2.08-7.093a11.5 11.5 0 0 0-1.226-5.493c-1.014-1.814-2.454-3.307-4.214-4.427a38.6 38.6 0 0 0-8.213-3.894a49 49 0 0 1-3.787-1.76c-.693-.373-1.333-.853-1.813-1.44c-.32-.427-.533-.906-.533-1.386s.16-1.013.426-1.44c.374-.533.96-.907 1.653-1.067c1.014-.266 2.134-.427 3.2-.374c2.027 0 4 .267 5.974.694c1.814.373 3.52.96 5.12 1.814c.213.106.48.106.96 0a.66.66 0 0 0 .267-.534v-8.693c0-.214-.054-.427-.107-.64c-.107-.213-.32-.427-.533-.48A18.8 18.8 0 0 0 98.4 47.04a46 46 0 0 0-6.613-.48z"/></svg></span>Photoshop</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z"></path></svg></span>CapCut</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="#21759b"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg></span>WordPress</li><li><span><svg viewBox="0 0 256 171" aria-hidden="true"><defs><linearGradient id="SVGYeLhubCc" x1="13.878%" x2="89.144%" y1="55.934%" y2="58.694%"><stop offset="0%" stop-color="#0064e1"/><stop offset="40%" stop-color="#0064e1"/><stop offset="83%" stop-color="#0073ee"/><stop offset="100%" stop-color="#0082fb"/></linearGradient><linearGradient id="SVGll66Sdsg" x1="54.315%" x2="54.315%" y1="82.782%" y2="39.307%"><stop offset="0%" stop-color="#0082fb"/><stop offset="100%" stop-color="#0064e0"/></linearGradient></defs><path fill="#0081fb" d="M27.651 112.136c0 9.775 2.146 17.28 4.95 21.82c3.677 5.947 9.16 8.466 14.751 8.466c7.211 0 13.808-1.79 26.52-19.372c10.185-14.092 22.186-33.874 30.26-46.275l13.675-21.01c9.499-14.591 20.493-30.811 33.1-41.806C161.196 4.985 172.298 0 183.47 0c18.758 0 36.625 10.87 50.3 31.257C248.735 53.584 256 81.707 256 110.729c0 17.253-3.4 29.93-9.187 39.946c-5.591 9.686-16.488 19.363-34.818 19.363v-27.616c15.695 0 19.612-14.422 19.612-30.927c0-23.52-5.484-49.623-17.564-68.273c-8.574-13.23-19.684-21.313-31.907-21.313c-13.22 0-23.859 9.97-35.815 27.75c-6.356 9.445-12.882 20.956-20.208 33.944l-8.066 14.289c-16.203 28.728-20.307 35.271-28.408 46.07c-14.2 18.91-26.324 26.076-42.287 26.076c-18.935 0-30.91-8.2-38.325-20.556C2.973 139.413 0 126.202 0 111.148z"/><path fill="url(#SVGYeLhubCc)" d="M21.802 33.206C34.48 13.666 52.774 0 73.757 0C85.91 0 97.99 3.597 110.605 13.897c13.798 11.261 28.505 29.805 46.853 60.368l6.58 10.967c15.881 26.459 24.917 40.07 30.205 46.49c6.802 8.243 11.565 10.7 17.752 10.7c15.695 0 19.612-14.422 19.612-30.927l24.393-.766c0 17.253-3.4 29.93-9.187 39.946c-5.591 9.686-16.488 19.363-34.818 19.363c-11.395 0-21.49-2.475-32.654-13.007c-8.582-8.083-18.615-22.443-26.334-35.352l-22.96-38.352C118.528 64.08 107.96 49.73 101.845 43.23c-6.578-6.988-15.036-15.428-28.532-15.428c-10.923 0-20.2 7.666-27.963 19.39z"/><path fill="url(#SVGll66Sdsg)" d="M73.312 27.802c-10.923 0-20.2 7.666-27.963 19.39c-10.976 16.568-17.698 41.245-17.698 64.944c0 9.775 2.146 17.28 4.95 21.82L9.027 149.482C2.973 139.413 0 126.202 0 111.148C0 83.772 7.514 55.24 21.802 33.206C34.48 13.666 52.774 0 73.757 0z"/></svg></span>Meta Business Suite</li><li><span><svg viewBox="0 0 256 290" aria-hidden="true"><path fill="#ff004f" d="M189.72 104.421c18.678 13.345 41.56 21.197 66.273 21.197v-47.53a67 67 0 0 1-13.918-1.456v37.413c-24.711 0-47.59-7.851-66.272-21.195v96.996c0 48.523-39.356 87.855-87.9 87.855c-18.113 0-34.949-5.473-48.934-14.86c15.962 16.313 38.222 26.432 62.848 26.432c48.548 0 87.905-39.332 87.905-87.857v-96.995zm17.17-47.952c-9.546-10.423-15.814-23.893-17.17-38.785v-6.113h-13.189c3.32 18.927 14.644 35.097 30.358 44.898M69.673 225.607a40 40 0 0 1-8.203-24.33c0-22.192 18.001-40.186 40.21-40.186a40.3 40.3 0 0 1 12.197 1.883v-48.593c-4.61-.631-9.262-.9-13.912-.801v37.822a40.3 40.3 0 0 0-12.203-1.882c-22.208 0-40.208 17.992-40.208 40.187c0 15.694 8.997 29.281 22.119 35.9"/><path d="M175.803 92.849c18.683 13.344 41.56 21.195 66.272 21.195V76.631c-13.794-2.937-26.005-10.141-35.186-20.162c-15.715-9.802-27.038-25.972-30.358-44.898h-34.643v189.843c-.079 22.132-18.049 40.052-40.21 40.052c-13.058 0-24.66-6.221-32.007-15.86c-13.12-6.618-22.118-20.206-22.118-35.898c0-22.193 18-40.187 40.208-40.187c4.255 0 8.356.662 12.203 1.882v-37.822c-47.692.985-86.047 39.933-86.047 87.834c0 23.912 9.551 45.589 25.053 61.428c13.985 9.385 30.82 14.86 48.934 14.86c48.545 0 87.9-39.335 87.9-87.857z"/><path fill="#00f2ea" d="M242.075 76.63V66.516a66.3 66.3 0 0 1-35.186-10.047a66.47 66.47 0 0 0 35.186 20.163M176.53 11.57a68 68 0 0 1-.728-5.457V0h-47.834v189.845c-.076 22.13-18.046 40.05-40.208 40.05a40.06 40.06 0 0 1-18.09-4.287c7.347 9.637 18.949 15.857 32.007 15.857c22.16 0 40.132-17.918 40.21-40.05V11.571zM99.966 113.58v-10.769a89 89 0 0 0-12.061-.818C39.355 101.993 0 141.327 0 189.845c0 30.419 15.467 57.227 38.971 72.996c-15.502-15.838-25.053-37.516-25.053-61.427c0-47.9 38.354-86.848 86.048-87.833"/></svg></span>TikTok Ads</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="#4285f4"><path d="M3.273 1.636c-.736 0-1.363.492-1.568 1.16L0 9.272c0 1.664 1.336 3 3 3a3 3 0 003-3c0 1.664 1.336 3 3 3a3 3 0 003-3c0 1.65 1.35 3 3 3 1.664 0 3-1.336 3-3 0 1.664 1.336 3 3 3s3-1.336 3-3l-1.705-6.476a1.646 1.646 0 00-1.568-1.16zm8.729 9.326c-.604 1.063-1.703 1.81-3.002 1.81-1.304 0-2.398-.747-3-1.806-.604 1.06-1.702 1.806-3 1.806-.484 0-.944-.1-1.363-.277v8.232c0 .9.736 1.637 1.636 1.637h17.454c.9 0 1.636-.737 1.636-1.637v-8.232a3.48 3.48 0 01-1.363.277c-1.304 0-2.398-.746-3-1.804-.602 1.058-1.696 1.804-3 1.804-1.299 0-2.394-.75-2.998-1.81zm5.725 3.765c.808 0 1.488.298 2.007.782l-.859.859a1.623 1.623 0 00-1.148-.447c-.98 0-1.772.827-1.772 1.806 0 .98.792 1.807 1.772 1.807.882 0 1.485-.501 1.615-1.191h-1.615v-1.16h2.826c.035.196.054.4.054.613 0 1.714-1.147 2.931-2.88 2.931a3 3 0 010-6z"/></svg></span>Google Business Profile</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></span>OpenAI API</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></span>Claude</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.989 4.036L.062 17.818a.577.577 0 00.257.774l3.733 1.876a.577.577 0 00.775-.256L11.753 6.43a.577.577 0 00-.257-.775L7.763 3.78a.575.575 0 00-.774.257z" fill="url(#lobe-icons-make-0-_R_0_)"></path><path d="M19.245 3.832h4.179c.318 0 .577.26.577.577v15.425a.578.578 0 01-.577.578h-4.179a.578.578 0 01-.577-.578V4.41c0-.318.259-.577.577-.577z" fill="url(#lobe-icons-make-1-_R_0_)"></path><path d="M12.815 4.085L9.85 19.108a.576.576 0 00.453.677l4.095.826c.314.063.62-.14.681-.454l2.964-15.022a.577.577 0 00-.453-.677l-4.096-.827a.577.577 0 00-.68.454z" fill="url(#lobe-icons-make-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-make-0-_R_0_" x1="1.5" x2="12" y1="19.5" y2="0"><stop stop-color="#F0F"></stop><stop offset=".17" stop-color="#E90CF9"></stop><stop offset=".54" stop-color="#C023ED"></stop><stop offset=".73" stop-color="#B02DE9"></stop><stop offset="1" stop-color="#B02DE9"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-make-1-_R_0_" x1="0" x2="24" y1="24" y2="0"><stop stop-color="#B02DE9"></stop><stop offset=".02" stop-color="#B02DE9"></stop><stop offset=".8" stop-color="#6D00CC"></stop><stop offset="1" stop-color="#6D00CC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-make-2-_R_0_" x1="0" x2="24" y1="24" y2="0"><stop stop-color="#F0F"></stop><stop offset=".02" stop-color="#F0F"></stop><stop offset=".09" stop-color="#E90CF9"></stop><stop offset=".23" stop-color="#C023ED"></stop><stop offset=".3" stop-color="#B02DE9"></stop><stop offset=".42" stop-color="#A42BE3"></stop><stop offset=".63" stop-color="#8626D5"></stop><stop offset=".85" stop-color="#6021C3"></stop><stop offset="1" stop-color="#6021C3"></stop></linearGradient></defs></svg></span>Make.com</li><li><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0a76bd" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 7 9-7"/></svg></span>GetResponse</li></ul></div>
+</div></section>
+
+<section class="band pale" id="du-an"><div class="in">
+<div class="note"><strong>03/2026 đến nay: một giai đoạn làm việc liên tục, cùng một lãnh đạo.</strong> TIARA và Maple Leaf là hai công ty riêng. Từ tháng 11/2026, lãnh đạo đề nghị chuyển từ TIARA sang hỗ trợ Maple Leaf.<ol class="ph2"><li><b>TIARA Healthcare Center</b>03/2026 – 11/2026</li><li><b>Maple Leaf Vietnam</b>11/2026 – nay</li></ol></div>
+<div class="head"><div><h2 class="cs"><span class="tag">TIARA</span> <span class="tag on">Healthcare Center</span></h2><p class="meta">Marketing Executive, 03/2026 – 11/2026</p><a class="fp" href="https://www.facebook.com/tiara.healthcarecenter?locale=vi_VN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Fanpage TIARA Healthcare Center</span><b aria-hidden="true">↗</b></a></div>
+<p>Trung tâm tư vấn và kết nối liệu pháp y học tái tạo tại Malaysia cho trẻ đặc biệt và người lớn có bệnh mạn tính.</p></div>
+<h3 class="kq">Kết quả mang lại</h3><div class="nums kq3"><div><em>Đóng góp vào doanh thu</em><b>12 hợp đồng</b><span>giá trị cao được ký từ tháng 3 đến tháng 11/2026</span><strong class="kpi">Vượt 30% KPI năm</strong></div><div><em>Lead chất lượng</em><b>80%</b><span>lịch tư vấn cá nhân với bác sĩ quốc tế được lấp đầy</span></div><div><em>Tiếp cận khách hàng</em><b>+65%</b><span>lượt hiển thị tự nhiên trên Google và mạng xã hội</span></div></div>
+<h3>Công việc triển khai</h3><ul class="ticks c2">
+<li><b>Customer Insight:</b> phân tích hành vi, nhu cầu và rào cản tâm lý của phụ huynh, người bệnh; tổng hợp câu hỏi thật trên cộng đồng Facebook thành giả thuyết insight để định hướng nội dung.</li>
+<li><b>Marketing Research:</b> nghiên cứu tài liệu y khoa theo từng nhóm bệnh lý, phân tích nội dung đối thủ, xác định chủ đề khách hàng quan tâm.</li>
+<li><b>Campaign Planning:</b> lập kế hoạch nội dung và chiến dịch theo tháng, theo quý; phân bổ insight, chủ đề và định dạng theo từng tuần.</li>
+<li><b>Content Production:</b> biên soạn bài viết y khoa cho 4 fanpage, kịch bản video ngắn, kịch bản TVC và kịch bản phỏng vấn bác sĩ; dựng video tiếng Việt và tiếng Anh trên CapCut.</li>
+<li><b>Thiết kế ấn phẩm:</b> poster sự kiện, banner online, ảnh bìa fanpage, ảnh bìa video, standee, brochure.</li>
+<li><b>Website và SEO:</b> lên ý tưởng giao diện dạng lưới hình ảnh theo phong cách Pinterest, xây dựng nội dung trang bệnh lý, tối ưu chuẩn SEO và trải nghiệm người dùng trên WordPress.</li>
+<li><b>Email Marketing:</b> xây dựng nội dung email theo hành trình khách hàng, từ nuôi dưỡng khách hàng tiềm năng đến chăm sóc sau liệu pháp, thiết kế mẫu email và triển khai trên GetResponse.</li>
+<li><b>Ứng dụng AI và tự động hóa:</b> dùng AI Agent để nghiên cứu, soạn bản nháp và tổng hợp báo cáo; kiểm duyệt nội dung y khoa trước khi đăng; tự động đăng bài lên fanpage bằng Make.com.</li></ul>
+
+<h3 class="pjn">Một số dự án nổi bật</h3><h3>Video ngắn</h3><p class="sub">Biên soạn kịch bản, dựng video và thiết kế ảnh bìa cho các chủ đề tự kỷ, phục hồi sau đột quỵ, tế bào gốc cuống rốn.</p><div class="stage m" data-v="tiara"></div>
+<h3>Video TVC</h3><p class="sub">Biên soạn kịch bản giới thiệu trung tâm và hoạt động kết nối với bác sĩ, bệnh viện tại Malaysia.</p><a class="v tvc" href="https://drive.google.com/file/d/1NwsC3LALGtVaiNoHkp82bW2HwW-Pxlo8/view" target="_blank" rel="noopener" aria-label="Xem video TVC TIARA Healthcare Center"><span class="ph"><img src="img/tiara-tvc.jpg" alt="" loading="lazy"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#fff"/><path d="M21 16v20l16-10z" fill="#0a76bd"/></svg></span><em>TVC giới thiệu TIARA Healthcare Center</em></a>
+<h3>Poster và ấn phẩm sự kiện</h3><p class="sub">Ấn phẩm cho sự kiện tại TP.HCM, Hà Nội và fanpage. Sự kiện ra mắt chi nhánh Hà Nội có hơn 30 khách tham dự.</p><div class="gal" data-g="tiaraP"></div>
+<h3>Email marketing trên GetResponse</h3><p class="sub">Trích một số mẫu email trong hành trình chăm sóc phụ huynh, thực hiện cùng đội ngũ.</p><div class="gal" data-g="tiaraE"></div>
+<h3>Website</h3><p class="sub">Lên ý tưởng giao diện, xây dựng nội dung và tối ưu chuẩn SEO trên WordPress.</p><div class="gal" data-g="tiaraW"></div>
+<h3>Kế hoạch marketing</h3><div class="gal" data-g="tiaraK"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="head"><div><h2 class="cs"><span class="tag">Maple Leaf</span> <span class="tag on">Vietnam</span></h2><p class="meta">Marketing, 11/2026 đến nay, theo đề nghị của lãnh đạo TIARA</p><a class="fp" href="https://www.facebook.com/mapleleafvietnam?locale=vi_VN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Fanpage Maple Leaf Vietnam</span><b aria-hidden="true">↗</b></a></div>
+<p>Đơn vị tư vấn định cư Mỹ, Canada, châu Âu và các chương trình quốc tịch thứ hai.</p></div>
+<h3 class="kq">Kết quả giai đoạn đầu</h3><div class="nums kq3"><div><em>Khách hàng tiềm năng</em><b>60+ khách</b><span>liên hệ mới trong 30 ngày, <strong>hơn gấp 2 lần kỳ trước</strong></span></div><div><em>Nhu cầu tư vấn</em><b>122 hội thoại</b><span>mới qua tin nhắn fanpage, <strong>hơn gấp 2 lần kỳ trước</strong></span></div><div><em>Độ phủ thương hiệu</em><b>26,2K</b><span>người xem fanpage trong 30 ngày, <strong>hơn gấp 2 lần kỳ trước</strong></span></div></div><p class="src">Số liệu 22/11 – 21/12/2026, so với 30 ngày trước. Nguồn: Meta Business Suite.</p>
+<h3>Công việc triển khai</h3><ul class="ticks c2">
+<li><b>Content Planning:</b> lập kế hoạch nội dung hàng tháng theo nhóm nội dung và từng thị trường định cư.</li>
+<li><b>Event Marketing:</b> triển khai roadshow và truyền thông chuỗi hội thảo định cư 2027 tại TP.HCM và Hà Nội.</li>
+<li><b>Video Marketing:</b> biên kịch và dựng video ngắn 60–75 giây về chính sách, giáo dục, quốc tịch; cùng đội ngũ hoàn thành 9 video trong kế hoạch tháng 12.</li>
+<li><b>Thiết kế ấn phẩm:</b> thiết kế poster cho hội thảo và chương trình định cư.</li>
+<li><b>Email Marketing:</b> cập nhật chính sách cho khách hàng tiềm năng, gửi thư mời và nhắc lịch sự kiện.</li>
+<li><b>Báo cáo và ứng dụng AI:</b> theo dõi, phân tích chỉ số Meta định kỳ; dùng AI Agent để nghiên cứu chính sách và soạn bản nháp.</li></ul>
+<h3 class="pjn">Một số dự án nổi bật</h3><h3>Video ngắn</h3><div class="stage m m5" data-v="maple"></div>
+<h3>Poster và kế hoạch</h3><div class="gal" data-g="maple"></div>
+</div></section>
+
+<section class="band pale"><div class="in">
+<div class="head"><div><h2 class="cs"><span class="tag">An Maison</span> <span class="tag on">Nhà hàng cơm Việt, Nha Trang</span></h2><p class="meta">Freelance Marketing, 09/2026 – 11/2026</p><a class="fp" href="https://www.facebook.com/anmaisoncuisine?locale=vi_VN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Fanpage An Maison</span><b aria-hidden="true">↗</b></a></div>
+<p>Nhà hàng mới khai trương, cần tạo nhận diện và lượt đặt bàn từ khách địa phương lẫn du khách.</p></div>
+<div class="nums"><div><b>50+</b><span>lượt đặt bàn online trong tháng đầu</span></div><div><b>+20%</b><span>người theo dõi fanpage</span></div><div><b>50+</b><span>lượt tìm đường và gọi điện từ Google Maps</span></div></div>
+<div class="mid"><div><h3>Công việc triển khai</h3><ul class="ticks">
+<li><b>Launch Plan:</b> lập kế hoạch truyền thông khai trương và lịch 30 bài đăng trong tháng 10.</li>
+<li><b>Content Production:</b> chụp ảnh món ăn, dựng video ngắn, biên soạn caption song ngữ Việt – Anh.</li>
+<li><b>Paid Ads và Local SEO:</b> thiết lập, theo dõi, tối ưu Meta Ads, TikTok Ads và hồ sơ Google Maps.</li></ul></div>
+<div class="vids k" data-v="an"></div></div>
+<h3 class="pjn">Một số dự án nổi bật</h3><h3>Poster và kế hoạch</h3><div class="gal" data-g="an"></div>
+</div></section>
+
+<section class="band"><div class="in duo">
+<div><h2>DTSoft <i class="s">Phần mềm B2B</i></h2><p class="meta">Content Marketing, 09/2024 – 02/2026</p><a class="fp" href="https://www.facebook.com/dtsoftsoftware?locale=vi_VN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Fanpage DTSoft</span><b aria-hidden="true">↗</b></a>
+<div class="nums"><div><b>25</b><span>video hướng dẫn</span></div><div><b>−30%</b><span>yêu cầu hỗ trợ cơ bản</span></div><div><b>50+</b><span>lead từ hội thảo và dùng thử</span></div></div>
+<ul class="ticks">
+<li><b>Content B2B:</b> biên soạn nội dung giải pháp phần mềm quản trị, kế toán, hành chính công theo lợi ích khách hàng.</li>
+<li><b>Sales Kit:</b> thiết kế catalogue, slide và brochure, phục vụ đội ngũ kinh doanh trong các cuộc gặp khách hàng.</li>
+<li><b>Lead Generation:</b> phối hợp triển khai 4 hội thảo trực tuyến và chương trình dùng thử.</li></ul>
+<div class="gal" data-g="dt"></div>
+<p class="links"><a href="https://www.facebook.com/share/v/1D4Q3UUK9v/" target="_blank" rel="noopener">Video DTSoft 1 trên Facebook</a><a href="https://www.facebook.com/share/v/1CGHS1zLXi/" target="_blank" rel="noopener">Video DTSoft 2 trên Facebook</a></p></div>
+<div><h2>Dr. Mommy <i class="s">Chăm sóc da cho mẹ</i></h2><p class="meta">Content Marketing, 05/2024 – 09/2024</p><a class="fp" href="https://www.facebook.com/drmommy.vn?locale=vi_VN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Fanpage Dr. Mommy</span><b aria-hidden="true">↗</b></a>
+<div class="nums"><div><b>30%</b><span>inbox đến từ video</span></div><div><b>38%</b><span>tỷ lệ xem hết video</span></div><div><b>25%</b><span>inbox thành lịch hẹn</span></div></div>
+<ul class="ticks">
+<li><b>Social Content:</b> biên soạn nội dung chăm sóc da an toàn cho mẹ bầu và sau sinh.</li>
+<li><b>Video Marketing:</b> lên kịch bản, quay và dựng video ngắn về trải nghiệm dịch vụ.</li>
+<li><b>Promotion:</b> phối hợp triển khai minigame, ưu đãi theo dịp; thiết kế voucher và standee.</li></ul>
+<div class="vids k2 c" data-v="dm"></div><div class="gal" data-g="dm"></div></div>
+</div>
 </section>
 
-
-
-<!-- =========================
-     ABOUT
-========================= -->
-
-<section id="about">
-
-    <div class="container">
-
-        <div class="section-label">
-            01 — About Me
-        </div>
-
-        <div class="about-grid">
-
-            <div>
-
-                <h2 class="section-title">
-                    Marketing with
-                    a strategic mindset.
-                </h2>
-
-            </div>
-
-
-            <div>
-
-                <p class="about-text">
-
-                    I'm a Content Marketing professional
-                    with hands-on experience across
-                    marketing strategy, content planning,
-                    short-form video, digital marketing
-                    and event execution.
-
-                </p>
-
-                <br>
-
-                <p class="muted">
-
-                    My approach starts with understanding
-                    the audience and marketing problem,
-                    then translating insights into strategy,
-                    plans and content that can be executed.
-
-                </p>
-
-
-                <div class="about-info">
-
-                    <div class="info-box">
-
-                        <h4>Experience</h4>
-
-                        <p>
-                            Healthcare · Technology
-                        </p>
-
-                    </div>
-
-
-                    <div class="info-box">
-
-                        <h4>Focus</h4>
-
-                        <p>
-                            Content & Digital Marketing
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     EXPERTISE
-========================= -->
-
-<section id="expertise">
-
-    <div class="container">
-
-        <div class="section-label">
-            02 — Expertise
-        </div>
-
-        <h2 class="section-title">
-            What I do.
-        </h2>
-
-
-        <div class="expertise-grid">
-
-
-            <div class="expertise-card">
-
-                <div class="expertise-number">
-                    01
-                </div>
-
-                <h3>
-                    Marketing Strategy
-                </h3>
-
-                <p>
-                    Marketing strategy, marketing planning,
-                    content strategy and campaign direction.
-                </p>
-
-            </div>
-
-
-            <div class="expertise-card">
-
-                <div class="expertise-number">
-                    02
-                </div>
-
-                <h3>
-                    Content
-                </h3>
-
-                <p>
-                    Content writing, educational content,
-                    social media content and video scripts.
-                </p>
-
-            </div>
-
-
-            <div class="expertise-card">
-
-                <div class="expertise-number">
-                    03
-                </div>
-
-                <h3>
-                    Video & Creative
-                </h3>
-
-                <p>
-                    Short-form video editing, visual content,
-                    creative execution and social assets.
-                </p>
-
-            </div>
-
-
-            <div class="expertise-card">
-
-                <div class="expertise-number">
-                    04
-                </div>
-
-                <h3>
-                    Digital Marketing
-                </h3>
-
-                <p>
-                    WordPress, email marketing and
-                    digital content management.
-                </p>
-
-            </div>
-
-
-            <div class="expertise-card">
-
-                <div class="expertise-number">
-                    05
-                </div>
-
-                <h3>
-                    Event Marketing
-                </h3>
-
-                <p>
-                    Event planning, communication,
-                    coordination and execution.
-                </p>
-
-            </div>
-
-
-            <div class="expertise-card">
-
-                <div class="expertise-number">
-                    06
-                </div>
-
-                <h3>
-                    Marketing Execution
-                </h3>
-
-                <p>
-                    Turning strategy into practical weekly
-                    plans and executable marketing activities.
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     EXPERIENCE
-========================= -->
-
-<section id="experience">
-
-    <div class="container">
-
-        <div class="section-label">
-            03 — Experience
-        </div>
-
-        <h2 class="section-title">
-            Selected experience.
-        </h2>
-
-
-
-        <!-- TIARA -->
-
-        <div class="experience-card">
-
-            <div>
-
-                <div class="company-name">
-                    TIARA Healthcare
-                </div>
-
-                <div class="company-role">
-                    Marketing / Content Marketing
-                </div>
-
-                <p class="muted">
-                    Nov 2025 — Present
-                </p>
-
-            </div>
-
-
-            <div class="experience-content">
-
-                <h3>
-                    Strategy · Content · Video · Digital · Events
-                </h3>
-
-                <p>
-
-                    Hands-on experience across marketing strategy,
-                    weekly marketing planning, content strategy,
-                    content production, short-form video,
-                    WordPress, email marketing and event execution.
-
-                </p>
-
-
-                <div class="tag-list">
-
-                    <span class="tag">
-                        Marketing Strategy
-                    </span>
-
-                    <span class="tag">
-                        Marketing Plan
-                    </span>
-
-                    <span class="tag">
-                        Content Strategy
-                    </span>
-
-                    <span class="tag">
-                        Content
-                    </span>
-
-                    <span class="tag">
-                        Video
-                    </span>
-
-                    <span class="tag">
-                        WordPress
-                    </span>
-
-                    <span class="tag">
-                        Email Marketing
-                    </span>
-
-                    <span class="tag">
-                        Events
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- DTSOFT -->
-
-        <div class="experience-card">
-
-            <div>
-
-                <div class="company-name">
-                    DTSoft
-                </div>
-
-                <div class="company-role">
-                    Content & Event Marketing
-                </div>
-
-                <p class="muted">
-                    Sep 2024 — Oct 2025
-                </p>
-
-            </div>
-
-
-            <div class="experience-content">
-
-                <h3>
-                    Content · Catalog · Events · MC
-                </h3>
-
-                <p>
-
-                    Worked on content creation, catalog design,
-                    event planning and event execution,
-                    including MC responsibilities.
-
-                </p>
-
-
-                <div class="tag-list">
-
-                    <span class="tag">
-                        Content Writing
-                    </span>
-
-                    <span class="tag">
-                        Catalog Design
-                    </span>
-
-                    <span class="tag">
-                        Event Planning
-                    </span>
-
-                    <span class="tag">
-                        MC
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     CASE STUDIES
-========================= -->
-
-<section id="projects">
-
-    <div class="container">
-
-        <div class="section-label">
-            04 — Selected Projects
-        </div>
-
-        <h2 class="section-title">
-            How I think and execute.
-        </h2>
-
-
-
-        <!-- PROJECT 01 -->
-
-        <div class="case-study">
-
-            <div class="case-header">
-
-                <div class="case-number">
-                    01
-                </div>
-
-                <div>
-
-                    <h3 class="case-title">
-                        Autism Content Strategy
-                    </h3>
-
-                    <p class="case-description">
-
-                        Developing educational content around
-                        autism to support audience awareness,
-                        trust and consideration of healthcare
-                        information and solutions.
-
-                    </p>
-
-
-                    <div class="case-process">
-
-                        <div class="process-item">
-
-                            <span>
-                                Problem
-                            </span>
-
-                            <strong>
-                                Audience needs
-                                reliable information
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Objective
-                            </span>
-
-                            <strong>
-                                Build awareness
-                                and trust
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Strategy
-                            </span>
-
-                            <strong>
-                                Education-first
-                                communication
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Execution
-                            </span>
-
-                            <strong>
-                                Content + Video
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Result
-                            </span>
-
-                            <strong>
-                                Add actual
-                                results here
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- PROJECT 02 -->
-
-        <div class="case-study">
-
-            <div class="case-header">
-
-                <div class="case-number">
-                    02
-                </div>
-
-                <div>
-
-                    <h3 class="case-title">
-                        Healthcare Short-form Video
-                    </h3>
-
-                    <p class="case-description">
-
-                        Turning healthcare topics into
-                        short-form videos through research,
-                        scripting, editing and visual storytelling.
-
-                    </p>
-
-
-                    <div class="case-process">
-
-                        <div class="process-item">
-
-                            <span>
-                                Brief
-                            </span>
-
-                            <strong>
-                                Marketing objective
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Research
-                            </span>
-
-                            <strong>
-                                Topic & audience
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Script
-                            </span>
-
-                            <strong>
-                                Hook + Value + CTA
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Edit
-                            </span>
-
-                            <strong>
-                                Short-form video
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Result
-                            </span>
-
-                            <strong>
-                                Add actual
-                                results here
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- PROJECT 03 -->
-
-        <div class="case-study">
-
-            <div class="case-header">
-
-                <div class="case-number">
-                    03
-                </div>
-
-                <div>
-
-                    <h3 class="case-title">
-                        Event Marketing
-                    </h3>
-
-                    <p class="case-description">
-
-                        Supporting event planning and marketing
-                        execution from planning to communication
-                        and on-ground activities.
-
-                    </p>
-
-
-                    <div class="case-process">
-
-                        <div class="process-item">
-
-                            <span>
-                                Objective
-                            </span>
-
-                            <strong>
-                                Event goal
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Planning
-                            </span>
-
-                            <strong>
-                                Event marketing plan
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Content
-                            </span>
-
-                            <strong>
-                                Communication
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Execution
-                            </span>
-
-                            <strong>
-                                Event operations
-                            </strong>
-
-                        </div>
-
-
-                        <div class="process-item">
-
-                            <span>
-                                Result
-                            </span>
-
-                            <strong>
-                                3 events/year
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     VIDEO SHOWCASE
-========================= -->
-
-<section>
-
-    <div class="container">
-
-        <div class="section-label">
-            05 — Video Showcase
-        </div>
-
-        <h2 class="section-title">
-            Selected video work.
-        </h2>
-
-
-        <div class="video-grid">
-
-
-            <!-- VIDEO 01 -->
-
-            <a href="#" class="video-card">
-
-                <div class="video-card-content">
-
-                    <div class="play">
-                        ▶
-                    </div>
-
-                    <div class="video-title">
-                        Healthcare Educational Video
-                    </div>
-
-                    <div class="video-role">
-                        Script · Edit
-                    </div>
-
-                </div>
-
-            </a>
-
-
-
-            <!-- VIDEO 02 -->
-
-            <a href="#" class="video-card">
-
-                <div class="video-card-content">
-
-                    <div class="play">
-                        ▶
-                    </div>
-
-                    <div class="video-title">
-                        Autism Content Video
-                    </div>
-
-                    <div class="video-role">
-                        Research · Script · Edit
-                    </div>
-
-                </div>
-
-            </a>
-
-
-
-            <!-- VIDEO 03 -->
-
-            <a href="#" class="video-card">
-
-                <div class="video-card-content">
-
-                    <div class="play">
-                        ▶
-                    </div>
-
-                    <div class="video-title">
-                        Wellness Content
-                    </div>
-
-                    <div class="video-role">
-                        Script · Editing
-                    </div>
-
-                </div>
-
-            </a>
-
-
-
-            <!-- VIDEO 04 -->
-
-            <a href="#" class="video-card">
-
-                <div class="video-card-content">
-
-                    <div class="play">
-                        ▶
-                    </div>
-
-                    <div class="video-title">
-                        Social Media Video
-                    </div>
-
-                    <div class="video-role">
-                        Content · Editing
-                    </div>
-
-                </div>
-
-            </a>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     CONTACT
-========================= -->
-
-<section class="contact" id="contact">
-
-    <div class="container">
-
-        <div class="section-label">
-            06 — Contact
-        </div>
-
-        <h2 class="contact-title">
-            Let's work<br>
-            together.
-        </h2>
-
-        <p class="contact-description">
-
-            I'm open to freelance opportunities in
-            Content Marketing, Social Media,
-            Short-form Video and Digital Marketing.
-
-        </p>
-
-
-        <div class="contact-links">
-
-            <!-- THAY EMAIL CỦA BẠN -->
-
-            <a
-                href="mailto:YOUR_EMAIL@gmail.com"
-                class="contact-link">
-
-                Email
-
-            </a>
-
-
-            <!-- THAY LINK LINKEDIN -->
-
-            <a
-                href="#"
-                class="contact-link">
-
-                LinkedIn
-
-            </a>
-
-
-            <!-- THAY LINK FACEBOOK NẾU MUỐN -->
-
-            <a
-                href="#"
-                class="contact-link">
-
-                Facebook
-
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    <div class="container">
-
-        <div class="footer-inner">
-
-            <span>
-                © 2026 Hà Hồng Hà
-            </span>
-
-            <span>
-                Content Marketing · Digital Marketing
-            </span>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
-</body>
-</html>
+<section class="band pale" id="kinh-nghiem"><div class="in">
+<h2>Kinh nghiệm <i class="s">làm việc</i></h2>
+<ul class="tl">
+<li><time>03/2026 – nay</time><strong>TIARA Healthcare Center và Maple Leaf Vietnam</strong><span>Hai công ty cùng một lãnh đạo, làm việc liên tục.<br>TIARA: Marketing Executive, 03/2026 – 11/2026.<br>Maple Leaf: Marketing, 11/2026 – nay.</span></li>
+<li><time>09/2026 – 11/2026</time><strong>An Maison</strong><span>Freelance Marketing, làm thêm ngoài công việc chính</span></li>
+<li><time>09/2024 – 02/2026</time><strong>DTSoft</strong><span>Content Marketing</span></li>
+<li><time>05/2024 – 09/2024</time><strong>Dr. Mommy</strong><span>Content Marketing</span></li></ul>
+</div></section>
+
+<section class="band hv"><div class="in"><h2>Cử nhân đại học <i class="s">chuyên ngành Marketing</i></h2>
+<ul class="edu"><li><img src="img/ic-cu-nhan.png" alt="" width="240" height="240"><div><strong>Cử nhân Marketing</strong>Đại học Nguyễn Tất Thành, 2021 – 2025</div></li>
+<li><img src="img/ic-thuc-te.png" alt="" width="240" height="240"><div><strong>Kinh nghiệm thực tế khi còn đi học</strong>Content Marketing từ tháng 5/2024, tại Dr. Mommy và DTSoft</div></li></ul>
+<p class="sub2">Chương trình đại học cung cấp nền tảng về hành vi khách hàng và kế hoạch marketing. Công việc thực tế giúp áp dụng kiến thức vào nội dung, video và chiến dịch cho doanh nghiệp.</p></div></section>
+
+<section class="band pale" id="lien-he"><div class="in"><div class="ct">
+<figure class="me"><img src="img/chan-dung-ha.jpg" alt="Chân dung Trần Thị Hồng Hà" width="273" height="480"><figcaption>Trần Thị Hồng Hà</figcaption></figure>
+<div><h2>Liên hệ</h2>
+<p class="say"><strong>Doanh nghiệp đang cần người làm marketing từ tư duy cốt lõi trong thời đại AI, biết phân tích và đo lường hiệu quả bằng con số?</strong> Hãy cùng Hà trao đổi và đồng hành, để mỗi kế hoạch marketing đáp ứng đúng nhu cầu khách hàng và mang lại kết quả rõ ràng.</p>
+<dl><div><dt>Điện thoại</dt><dd><a href="tel:+84346471324">0346 471 324</a><button class="btn" data-c="0346471324">Sao chép</button></dd></div>
+<div><dt>Email</dt><dd><a href="mailto:tranhanhi1503@gmail.com">tranhanhi1503@gmail.com</a><button class="btn" data-c="tranhanhi1503@gmail.com">Sao chép</button></dd></div></dl>
+<div class="btns"><a class="btn w" href="mailto:tranhanhi1503@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20v%E1%BB%81%20v%E1%BB%8B%20tr%C3%AD%20tuy%E1%BB%83n%20d%E1%BB%A5ng">Gửi email</a><a class="btn" href="tel:+84346471324">Gọi điện</a></div></div>
+<span class="bubs" aria-hidden="true"></span></div></div></section>
+
+<dialog id="vd" aria-label="Xem video"><video id="vp" controls playsinline></video><p><span id="vcap"></span><button class="btn" id="vx">Đóng</button></p></dialog>
+<dialog id="dlg" aria-label="Xem ảnh"><img id="dimg" alt=""><p><span id="dcap"></span><button class="btn" id="dx">Đóng</button></p></dialog>
+<script>{
+const $=i=>document.getElementById(i),all=(k,f)=>document.querySelectorAll(`[data-${k}]`).forEach(e=>e.innerHTML=f(e.dataset[k])),
+D=i=>`https://drive.google.com/file/d/${i}/view`,T=i=>`https://www.tiktok.com/@drmommy.vn/video/${i}`;
+// Video: [ảnh bìa, tiêu đề, liên kết]; không có liên kết thì mở ảnh bìa
+const V={
+tiara:[['tv-can-thiep','Kết hợp liệu pháp tế bào gốc và học can thiệp',D('1SfYWG733bMYynafXKJpsy5W4ciZvCLEi')],['tv-2-5-tuoi','Can thiệp sớm giai đoạn 2–5 tuổi',D('1inQROUK5S9O5MYtmVjxlhc_Jyb7oFnR9')],['tv-dot-quy','Giai đoạn vàng phục hồi sau đột quỵ',D('15DoBhItuCZ4QBzKh3mF3Ccg8PzmLuFCu')],['tv-chua-hanh-vi','Dr. Chua: thay đổi hành vi ở trẻ sau liệu pháp',D('1RDWpNVSblsOsKsnj6_rABiEtK_7emz4d')],['tv-ngon-ngu','Phỏng vấn bác sĩ về ngôn ngữ và nhận thức',D('1yApV8LjXkKHxijV8W6NTCAZXSVYg0srX')],['tv-hanh-trinh-lan-2','Hành trình can thiệp lần 2 cho trẻ rối loạn phổ tự kỷ',D('1vQQexoCzr05-i1OpNZc9cX7nBcMp-2mq')],['tv-an-ngu','Cải thiện ăn uống và giấc ngủ ở trẻ',D('1TPiYYAUZu0o75kH_2Joqpmo4EOqY5Nui')],['tv-mo-cuong-ron','So sánh tế bào gốc cuống rốn và tủy xương',D('1VEtLVdS8jiH9Kk9mp0aB7NPOCKNS56fU')],['tv-3-ngay-2-dem','Hành trình 3 ngày 2 đêm tại Malaysia',D('1s0mC3YqN8EWLuw-4sL9ZDXHv3moDxIoo')],['tv-chua-nguon-goc','Dr. Chua: nguồn gốc tế bào gốc cuống rốn',D('16cTe_pbPTrTIqZz2kGBOnobPZUPJaun0')],['tv-quay-lai-malaysia','Gia đình quay lại Malaysia sau 3 tháng',D('11wCSvQ05iOGQNxVr5GnBZkMhhPgOvjwJ')],['tv-malaysia','Hệ sinh thái y tế Malaysia chuẩn quốc tế',D('1RDqHhNhk8rJt5qx4lyP3h21KX-OkmDLi')]],
+maple:[['mv-hoi-thao','Hội thảo định cư Mỹ – Canada – Châu Âu 2027',D('180949gwp-gDc3jIuqIA1lFugllLndRz4')],['mv-tre-dac-biet','Giáo dục và phúc lợi Canada cho trẻ đặc biệt',D('1kpb781kVm_RDmkaLMw3GWkNI8DbgZ1Ev')],['mv-hy-lap','Quy trình nhận thẻ thường trú Hy Lạp',D('14XxUMwHL6bhN2fJlA-ZmXmV3XxXOzye3')],['mv-eb5','Cập nhật mức vốn đầu tư EB-5 từ 01/01/2027',D('1eToe9OPMRpmBlS_Ym-yl-7H711CDaY6j')],['mv-giao-duc-canada','Hệ thống giáo dục Canada và diện doanh nhân',D('110PqqyNXRXl1nvxcMLayS6SZmE5oFjwJ')],['mv-giao-duc-my','Hệ thống giáo dục Mỹ và lộ trình EB-5',D('1sDglc3iAWcqEPCEUMimZMl4AXLU3XDYw')],['mv-sao-tome','So sánh quốc tịch São Tomé & Príncipe và Vanuatu',D('11vI26YlcdwknKtSTlLycm9zY7Mfmn7bf')],['mv-st-kitts','Quốc tịch St. Kitts & Nevis cho lộ trình giáo dục',D('1fcipFTxEu7BwN8VLxTyVvTzT5_ALAZVd')],['mv-hanh-trinh','Hành trình định cư Canada cùng Maple Leaf',D('1pDVPDW4JqW2Dp2Z9BEsYb-J1xt8wQmwB')]],
+dm:[['dm-video-1','Thu nhỏ lỗ chân lông',T('7388072689505668373')],['dm-video-2','Trải nghiệm dịch vụ trị mụn cho mẹ bầu',T('7391896679068224786')]],
+an:[['an-truyen-thong','Video: Nét đẹp cơm Việt giữa lòng Nha Trang',D('1tIjgr5T47Vw9gdpjKDv0f5eCGGyWyIMa')],['an-canh-tom','Video: Trải nghiệm bữa cơm tại An Maison',D('1PkvIFFQVvScnuTqHOKRpyRL4lvUgZZtG')]]};
+// Video đã có tệp trong thư mục video/: tên.mp4 (bản đầy đủ), tên-xem.mp4 (đoạn tự phát, không tiếng)
+const M=new Set(['an-canh-tom','an-truyen-thong','mv-eb5','mv-giao-duc-canada','mv-giao-duc-my','mv-hanh-trinh','mv-hoi-thao','mv-hy-lap','mv-sao-tome','mv-st-kitts','mv-tre-dac-biet','tiara-tvc','tv-2-5-tuoi','tv-3-ngay-2-dem','tv-an-ngu','tv-can-thiep','tv-dot-quy','tv-hanh-trinh-lan-2','tv-malaysia','tv-mo-cuong-ron','tv-quay-lai-malaysia']);
+const pl='<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#0a76bd"/><path d="M21 16v20l16-10z" fill="#fff"/></svg>';
+const vb=(f,t,c='')=>`<button class="v ${c}" data-m="${f}" data-t="${t}" aria-label="Xem video: ${t}"><span class="ph"><video muted loop playsinline preload="none" poster="img/${f}.jpg" data-s="video/${f}-xem.mp4"></video>${pl}</span><em>${t}</em></button>`;
+all('v',k=>V[k].map(([f,t,u])=>M.has(f)?vb(f,t):!u?`<button class="v" data-f="${f}" data-t="Ảnh bìa video: ${t}"><span class="ph"><img src="img/${f}.jpg" alt="" loading="lazy"></span><em>${t}</em></button>`:`<a class="v" href="${u}" target="_blank" rel="noopener" aria-label="Xem video: ${t}"><span class="ph"><img src="img/${f}.jpg" alt="" loading="lazy"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#0a76bd"/><path d="M21 16v20l16-10z" fill="#fff"/></svg></span><em>${t}</em></a>`).join(''));
+// Ảnh: [tệp, chú thích, số cột máy tính, số cột máy nhỏ (trên 12), tỷ lệ]
+const G={
+tiaraP:[['tiara-su-kien-hcm','Poster sự kiện TP.HCM, 15/03/2026',4,6,'1'],['tiara-ha-noi','Poster tư vấn 1:1 tại Hà Nội, 18–19/06/2026',4,6,'1'],['tiara-5-yeu-to','Bài đăng 5 yếu tố giúp phụ huynh lựa chọn',4,12,'1'],['tiara-su-kien-10-5','Ảnh truyền thông sự kiện TP.HCM, 10/05',5,12,'1.778'],['tiara-banner','Ảnh bìa fanpage TIARA Healthcare Center',7,12,'2.622']],
+tiaraE:[['email-nghien-cuu','Email giới thiệu cơ sở nghiên cứu cho phụ huynh',4,6,'.914'],['email-dong-hanh','Email nuôi dưỡng phụ huynh có con tự kỷ',4,6,'.914'],['email-huong-dan','Email hướng dẫn trước và sau liệu pháp',4,12,'.914']],
+tiaraW:[['tiara-website-menu','Trang chủ và danh mục bệnh lý',8,12,'2.45'],['tiara-website-2','Trang rối loạn phổ tự kỷ',4,12,'1.227']],
+tiaraK:[['tiara-ke-hoach','Kế hoạch chiến dịch 3 tháng, gồm cột phân tích insight',12,12,'2.87',1],['tiara-ke-hoach-thang','Kế hoạch công việc tháng 7/2026',12,12,'3.637',1]],
+maple:[['maple-hoi-thao','Poster hội thảo định cư 2027',4,6,'1'],['maple-new-brunswick','Poster sự kiện New Brunswick',4,6,'1'],['maple-quoc-tich','Poster chương trình quốc tịch',4,12,'1'],['maple-ke-hoach','Kế hoạch nội dung tháng 12/2026',12,12,'2.18']],
+an:[['an-muc-xao','Poster mực xào chua ngọt',4,6,'.8'],['an-ga-kho','Poster gà kho sả ớt',4,6,'.8'],['an-mieng-ngon','Bài đăng bữa cơm gia đình',4,12,'.8'],['an-lo-trinh','Kế hoạch marketing tháng 10/2026: mục tiêu và trọng tâm từng tuần',12,12,'3.622'],['an-chan-dung','Phân tích 3 nhóm khách hàng: hành vi, rào cản, mong muốn và thông điệp',12,12,'3.109']],
+dt:[['dt-webinar','Hội thảo trực tuyến về thanh toán không dùng tiền mặt',12,12,'2.35'],['dt-persona','Chân dung khách hàng của phần mềm QLTC',12,12,'2.25']],
+dm:[['dm-poster-2','Poster dịch vụ cho mẹ bầu',6,6,'1.04'],['dm-poster-1','Poster liệu trình kết hợp',6,6,'1.04'],['dm-ke-hoach','Kế hoạch nội dung tháng 5/2024',12,12,'2.23']]};
+// phần tử thứ sáu = 1: không hiện chú thích dưới ảnh
+const shot=([f,c,w,t,r,n])=>`<figure class="${/website|ke-hoach|lo-trinh|chan-dung|persona|email/.test(f)?"w":""}" style="--w:${w};--t:${t};--r:${r}"><button class="shot" data-f="${f}" data-t="${c}"><img src="img/${f}.jpg" alt="${c}" loading="lazy"></button>${n?'':`<figcaption>${c}</figcaption>`}</figure>`;
+all('g',k=>G[k].map(shot).join(''));
+{const tv=document.querySelector('.tvc');if(tv&&M.has('tiara-tvc'))tv.outerHTML=vb('tiara-tvc','TVC giới thiệu TIARA Healthcare Center','tvc')}
+// Tự phát khi video nằm trong màn hình, dừng khi lướt qua
+const vio=new IntersectionObserver(es=>{for(const {isIntersecting:v,target:e} of es)if(v){if(!e.src)e.src=e.dataset.s;e.muted=true;e.play().catch(()=>{})}else e.pause()},{threshold:.35});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video[data-s]').forEach(e=>vio.observe(e));
+const vd=$('vd'),vp=$('vp');vd.addEventListener('close',()=>{vp.pause();vp.removeAttribute('src');vp.load()});
+document.addEventListener('click',async e=>{
+ const m=e.target.closest('[data-m]');
+ if(m){vp.poster='img/'+m.dataset.m+'.jpg';vp.src='video/'+m.dataset.m+'.mp4';$('vcap').textContent=m.dataset.t;vd.showModal();vp.play().catch(()=>{})}
+ if(e.target===vd||e.target===$('vx'))vd.close();
+ const s=e.target.closest('[data-f]'),c=e.target.closest('[data-c]');
+ if(s){$('dimg').src='img/'+s.dataset.f+'.jpg';$('dimg').alt=$('dcap').textContent=s.dataset.t;$('dlg').showModal()}
+ if(c){try{await navigator.clipboard.writeText(c.dataset.c);c.textContent='Đã sao chép'}catch{c.textContent='Chưa sao chép được'}setTimeout(()=>c.textContent='Sao chép',2000)}
+ if(e.target===$('dlg')||e.target===$('dx'))$('dlg').close()});
+// Chuyển động khi cuộn: hiện dần từng phần, số liệu đếm lên, thanh tiến độ đọc trang
+const root=document.documentElement,pg=document.querySelector('.pg'),nl=[...document.querySelectorAll('nav a')];
+const onS=()=>{const m=root.scrollHeight-innerHeight,y=scrollY;pg.style.transform=`scaleX(${m>0?Math.min(1,y/m):0})`;let k=-1;nl.forEach((a,i)=>{if($(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)k=i});if(m>0&&y>=m-4)k=nl.length-1;nl.forEach((a,i)=>a.classList.toggle('cur',i===k))};
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const count=b=>{if(b.run)return;b.run=1;const n=b.firstChild,t=n.data,q=t.match(/\d+(,\d+)?/);if(!q){b.run=0;return}const end=+q[0].replace(',','.'),dec=q[1]?1:0,t0=performance.now();b.style.minWidth=b.offsetWidth+'px';
+  const f=t1=>{const p=Math.min(1,Math.max(0,(t1-t0)/1300));n.data=p<1?t.replace(q[0],(end*(1-(1-p)**3)).toFixed(dec).replace('.',',')):t;if(p<1)requestAnimationFrame(f);else{b.style.minWidth='';b.run=0}};requestAnimationFrame(f)};
+ // [phần tử, lệch ngang, lệch dọc, tỷ lệ ban đầu]
+ const R=[['section h2:not(.cs),section h3,.big>*,.meta,.head>p,.sub,.sub2,.note>strong,.ph2,.src,.links,.ct .say,.ct dl,.ct .btns','0px',34,1],['.win,.note','0px',50,.96],['.yr','60px',0,.85],['.cs .tag:not(.on)','-70px',0,1],['.cs .tag.on','70px',0,1],['.pills li,.logos li','0px',22,.7],['.nums>div','0px',44,.96],['.ticks li,.tl li','-44px',0,1],['.v,.gal figure','0px',60,.9],['.edu li,.me','0px',46,.92]];
+ // Mỗi lần phần tử vào màn hình thì chạy lại; ra khỏi hẳn màn hình thì đặt lại từ đầu
+ const cnt=e=>{const b=e.matches('.nums>div')?e.querySelector('b'):e.matches('.yr')?e.querySelector('u'):0;if(b)count(b)};
+ const inn=new IntersectionObserver(es=>{let i=0;for(const {isIntersecting:v,target:e,boundingClientRect:b} of es)if(v&&!e.on){e.on=1;e.style.setProperty('--d',Math.min(i++,10)*.05+'s');e.style.setProperty('--y',(b.top<innerHeight*.3?-1:1)*e.y+'px');e.classList.add('go');cnt(e)}},{rootMargin:'0px 0px -7% 0px'});
+ const out=new IntersectionObserver(es=>{for(const {isIntersecting:v,target:e} of es)if(!v){e.on=0;e.classList.remove('go');e.classList.add('rv')}},{rootMargin:'90px'});
+ for(const [s,x,y,k] of R)document.querySelectorAll(s).forEach(e=>{e.y=y;e.classList.add('rv');e.style.setProperty('--x',x);e.style.setProperty('--s',k);inn.observe(e);out.observe(e)});
+ document.addEventListener('animationend',e=>{if(e.animationName==='rise'&&e.target.classList.contains('go')&&!e.target.matches('.ph2'))e.target.classList.remove('rv','go')});
+ new IntersectionObserver(([e])=>e.target.classList.toggle('off',!e.isIntersecting)).observe(document.querySelector('.hero'));
+ root.classList.add('mv');
+}
+}</script></body></html>
