@@ -3,6 +3,7 @@
 <title>Trần Thị Hồng Hà | Portfolio Marketing</title>
 <meta name="description" content="Portfolio của Trần Thị Hồng Hà, Marketing Executive: kế hoạch nội dung, video, thiết kế, website và tự động hóa marketing.">
 <link rel="canonical" href="https://hongha-marketing.github.io/tran-thi-hong-ha-portfolio-marketing/">
+<link rel="alternate" hreflang="vi" href="https://hongha-marketing.github.io/tran-thi-hong-ha-portfolio-marketing/"><link rel="alternate" hreflang="en" href="https://hongha-marketing.github.io/tran-thi-hong-ha-portfolio-marketing/en/">
 <meta property="og:type" content="website"><meta property="og:title" content="Trần Thị Hồng Hà | Portfolio Marketing"><meta property="og:description" content="Portfolio của Trần Thị Hồng Hà, Marketing Executive: kế hoạch nội dung, video, thiết kế, website và tự động hóa marketing."><meta property="og:url" content="https://hongha-marketing.github.io/tran-thi-hong-ha-portfolio-marketing/"><meta property="og:image" content="https://hongha-marketing.github.io/tran-thi-hong-ha-portfolio-marketing/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,800;1,500;1,600&display=swap">
 <style>
@@ -207,8 +208,10 @@ dialog video{display:block;max-width:94vw;max-height:82vh;margin:auto;border-rad
 .fp{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;padding:6px 18px 6px 8px;border:1.5px solid var(--lit);border-radius:99px;background:var(--paper);color:var(--deep);font:600 15px/1.3 var(--sans);text-decoration:none;transition:translate .25s,box-shadow .25s,background-color .2s}
 .fp svg{width:30px;height:30px;flex:none;color:#0866ff}.fp b{font-weight:700}
 .fp:hover{background:var(--tint);translate:0 -2px;box-shadow:0 8px 18px rgba(10,118,189,.18)}.fp:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+nav .lg{background:none;margin-left:4px;padding:2px 9px;border:1.5px solid var(--lit);border-radius:99px;font-weight:600;white-space:nowrap}nav .lg:hover{background:var(--tint)}
+@media(max-width:620px){nav .in{gap:0;justify-content:space-between}nav .lg{margin-left:0;padding:2px 7px}}
 </style></head><body>
-<nav aria-label="Điều hướng"><div class="in"><b>Trần Thị Hồng Hà</b><a href="#gioi-thieu">Giới thiệu</a><a href="#du-an">Dự án</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#lien-he">Liên hệ</a></div><span class="pg" aria-hidden="true"></span></nav>
+<nav aria-label="Điều hướng"><div class="in"><b>Trần Thị Hồng Hà</b><a href="#gioi-thieu">Giới thiệu</a><a href="#du-an">Dự án</a><a href="#kinh-nghiem">Kinh nghiệm</a><a href="#lien-he">Liên hệ</a><a class="lg" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a></div><span class="pg" aria-hidden="true"></span></nav>
 
 <header class="band hero"><div class="in">
 <div class="tx"><h1><span class="nm"><span class="tag">Trần Thị</span> <span class="tag on">Hồng Hà</span></span><b>PORTFOLIO</b></h1>
@@ -363,7 +366,7 @@ document.addEventListener('click',async e=>{
  if(c){try{await navigator.clipboard.writeText(c.dataset.c);c.textContent='Đã sao chép'}catch{c.textContent='Chưa sao chép được'}setTimeout(()=>c.textContent='Sao chép',2000)}
  if(e.target===$('dlg')||e.target===$('dx'))$('dlg').close()});
 // Chuyển động khi cuộn: hiện dần từng phần, số liệu đếm lên, thanh tiến độ đọc trang
-const root=document.documentElement,pg=document.querySelector('.pg'),nl=[...document.querySelectorAll('nav a')];
+const root=document.documentElement,pg=document.querySelector('.pg'),nl=[...document.querySelectorAll('nav a[href^="#"]')];
 const onS=()=>{const m=root.scrollHeight-innerHeight,y=scrollY;pg.style.transform=`scaleX(${m>0?Math.min(1,y/m):0})`;let k=-1;nl.forEach((a,i)=>{if($(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)k=i});if(m>0&&y>=m-4)k=nl.length-1;nl.forEach((a,i)=>a.classList.toggle('cur',i===k))};
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
